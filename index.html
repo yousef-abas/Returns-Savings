@@ -10,259 +10,213 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0f0e2a;
-  --sidebar:#160f3a;
-  --main:#13123a;
-  --border:rgba(255,255,255,0.07);
-  --surface:rgba(255,255,255,0.04);
-  --surface2:rgba(255,255,255,0.07);
-  --text:#e2e8f0;
-  --muted:#64748b;
-  --muted2:#94a3b8;
-  --accent:#6366f1;
+  /* حط صورة الخلفية هنا لو عايز: url('https://...') */
+  --photo:none;
+  --bg:#1a1410;--glass:rgba(255,255,255,.06);--border:rgba(255,255,255,.11);
+  --surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.11);
+  --text:#f3ede6;--muted:#8b8178;--muted2:#c2b8ad;
+  --orange:#f59e42;--orange2:#d98a3d;--amber:#fbbf6a;
   --font:'Plus Jakarta Sans',sans-serif;
 }
 html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--bg);color:var(--text)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;
+  background:var(--photo) center/cover no-repeat,
+    radial-gradient(circle at 15% 25%,rgba(200,120,50,.40),transparent 40%),
+    radial-gradient(circle at 85% 70%,rgba(120,80,50,.45),transparent 45%),
+    radial-gradient(circle at 60% 10%,rgba(255,190,110,.12),transparent 30%),
+    linear-gradient(135deg,#2a1d15,#15100c 60%,#1f1611)}
+.glass{background:var(--glass);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
 
-/* ── LOADER ── */
-#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .8s ease,visibility .8s ease}
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .8s,visibility .8s}
 #loader.gone{opacity:0;visibility:hidden;pointer-events:none}
 .ld-logo{font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp .6s .2s both}
-.ld-logo span{color:#6366f1}
-.ld-bar{width:200px;height:2px;background:rgba(255,255,255,0.08);border-radius:1px;overflow:hidden}
-.ld-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);animation:lfill 2.2s ease .3s both}
+.ld-logo span{color:var(--orange)}
+.ld-bar{width:200px;height:2px;background:rgba(255,255,255,.08);border-radius:1px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--amber));animation:lfill 2.2s ease .3s both}
 .ld-sub{margin-top:14px;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);animation:fadeUp .6s .5s both}
 @keyframes lfill{from{width:0}to{width:100%}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* ── TOPBAR ── */
-.topbar{height:60px;background:var(--sidebar);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;z-index:10}
-.logo{width:210px;display:flex;align-items:center;gap:3px;font-size:1.1rem;font-weight:800;letter-spacing:-.5px;flex-shrink:0}
-.logo em{font-style:normal;color:#6366f1;font-size:1.5rem}
-.tsearch{flex:1;max-width:440px;height:36px;background:var(--surface);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 14px;transition:border-color .2s}
-.tsearch:focus-within{border-color:rgba(99,102,241,.4)}
+/* TOPBAR */
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:10}
+.logo{width:210px;display:flex;align-items:center;gap:3px;font-size:1.1rem;font-weight:800;letter-spacing:-.5px}
+.logo em{font-style:normal;color:var(--orange);font-size:1.5rem}
+.tsearch{flex:1;max-width:480px;height:40px;border-radius:30px;display:flex;align-items:center;gap:8px;padding:0 16px;transition:border-color .2s}
+.tsearch:focus-within{border-color:rgba(245,158,66,.6)}
 .tsearch input{background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font);font-size:.82rem;width:100%}
 .tsearch input::placeholder{color:var(--muted)}
 .tright{display:flex;align-items:center;gap:10px}
-.ibtn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.9rem;transition:all .2s;color:var(--muted2)}
-.ibtn:hover{background:var(--surface2);color:var(--text)}
+.ibtn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:14px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.ibtn:hover{background:var(--surface2)}
 .sep{width:1px;height:22px;background:var(--border)}
-.uchip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:5px 12px;cursor:pointer;font-size:.82rem;font-weight:600}
-.uavatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff}
+.uchip{display:flex;align-items:center;gap:8px;border-radius:30px;padding:5px 14px 5px 6px;cursor:pointer;font-size:.82rem;font-weight:600}
+.uavatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#1a1410}
 
-/* ── LAYOUT ── */
-.layout{display:flex;flex:1;overflow:hidden;height:calc(100vh - 60px)}
-
-/* ── SIDEBAR ── */
-.sidebar{width:210px;background:var(--sidebar);border-right:1px solid var(--border);flex-shrink:0;overflow-y:auto;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
-.sec-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:10px 10px 6px;margin-top:6px}
-.sec-label:first-child{margin-top:0}
-.nitem{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:.82rem;font-weight:500;color:var(--muted2);cursor:pointer;transition:all .2s}
+/* LAYOUT + ICON SIDEBAR */
+.layout{position:relative;height:calc(100vh - 68px);padding:0 16px 16px}
+.sidebar{position:absolute;left:16px;top:0;bottom:16px;width:62px;z-index:50;background:rgba(30,23,18,.5);backdrop-filter:blur(28px) saturate(140%);border:1px solid var(--border);border-radius:22px;padding:14px 9px;overflow:hidden;transition:width .35s cubic-bezier(.23,1,.32,1);font-size:0;display:flex;flex-direction:column;gap:6px}
+.sidebar:hover{width:215px;overflow-y:auto;background:rgba(30,23,18,.8)}
+.sec-label{font-size:0;height:1px;background:var(--border);margin:6px 0}
+.sidebar:hover .sec-label{font-size:.6rem;height:auto;background:none;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:10px 10px 6px}
+.nitem{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;font-size:.82rem;font-weight:500;color:var(--muted2);cursor:pointer;transition:all .2s;white-space:nowrap}
 .nitem:hover{background:var(--surface);color:var(--text)}
-.nitem.active{background:#6366f1;color:#fff;font-weight:600}
-.nitem .ni{font-size:.95rem;width:18px;text-align:center;flex-shrink:0}
-
-/* sidebar filters */
-.sb-filter{padding:8px 10px}
-.sb-select{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font-family:var(--font);font-size:.75rem;outline:none;cursor:pointer;margin-bottom:7px}
-.sb-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--muted2);font-family:var(--font);font-size:.72rem;outline:none;margin-bottom:6px;color-scheme:dark}
-.sb-btn{width:100%;padding:8px;border-radius:8px;font-family:var(--font);font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;margin-bottom:6px}
-.sb-btn.primary{background:#6366f1;color:#fff}
-.sb-btn.primary:hover{background:#4f46e5;box-shadow:0 0 16px rgba(99,102,241,.4)}
+.nitem.active{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#1a1410;font-weight:700;box-shadow:0 6px 20px rgba(245,158,66,.35)}
+.nitem .ni{font-size:1.05rem;width:24px;text-align:center;flex-shrink:0}
+.sb-filter{display:none;padding:8px 6px;font-size:.75rem}
+.sidebar:hover .sb-filter{display:block}
+.sb-select,.sb-input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text);font-family:var(--font);font-size:.72rem;outline:none;margin-bottom:7px;color-scheme:dark}
+.sb-btn{width:100%;padding:9px;border-radius:20px;font-family:var(--font);font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;margin-bottom:6px}
+.sb-btn.primary{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#1a1410}
+.sb-btn.primary:hover{box-shadow:0 0 16px rgba(245,158,66,.4)}
 .sb-btn.outline{background:transparent;border:1px solid var(--border);color:var(--muted2)}
 .sb-btn.outline:hover{background:var(--surface);color:var(--text)}
 
-/* ── MAIN ── */
-.main{flex:1;overflow-y:auto;padding:24px 24px 40px;background:var(--main)}
+/* MAIN */
+.main{height:100%;overflow-y:auto;margin-left:78px;padding:6px 8px 40px}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.ph-title{font-size:1.35rem;font-weight:800;letter-spacing:-.5px}
-.ph-right{display:flex;align-items:center;gap:10px}
-.ph-btn{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 14px;font-size:.77rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text)}
+.ph-title{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
+.ph-sub{font-size:.72rem;font-weight:500;color:var(--muted2);letter-spacing:0;margin-top:3px}
+.ph-right{display:flex;gap:10px}
+.ph-btn{display:flex;align-items:center;gap:6px;border-radius:30px;padding:8px 18px;font-size:.77rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text);background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border)}
 .ph-btn:hover{background:var(--surface2)}
-.ph-btn.primary{background:#6366f1;border-color:#6366f1;color:#fff}
-.ph-btn.primary:hover{background:#4f46e5;box-shadow:0 0 16px rgba(99,102,241,.3)}
+.ph-btn.primary{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:transparent;color:#1a1410}
+.ph-btn.primary:hover{box-shadow:0 6px 20px rgba(245,158,66,.35)}
 
-/* ── STAT CARDS ── */
-.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-.scard{border-radius:16px;padding:18px 20px;position:relative;overflow:hidden;min-height:115px;display:flex;flex-direction:column;justify-content:space-between}
-.scard.c1{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
-.scard.c2{background:linear-gradient(135deg,#0e9abf,#06b6d4)}
-.scard.c3{background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.scard.c4{background:linear-gradient(135deg,#db2777,#f43f5e)}
-.scard::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(255,255,255,.05);border-radius:50%}
+/* STAT CARDS */
+.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.scard{border-radius:22px;padding:18px 20px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.scard.c1{background:linear-gradient(135deg,rgba(222,160,90,.78),rgba(150,95,45,.62))}
 .sc-top{display:flex;align-items:center;justify-content:space-between}
-.sc-label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:5px}
-.sc-menu{display:flex;flex-direction:column;gap:2px;cursor:pointer;padding:2px;opacity:.7}
+.sc-label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.85)}
+.sc-menu{display:flex;flex-direction:column;gap:2px;opacity:.7}
 .sc-menu span{width:3px;height:3px;background:#fff;border-radius:50%;display:block}
 .sc-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-.sc-num{font-size:1.9rem;font-weight:800;letter-spacing:-1.5px;line-height:1;color:#fff}
-.sc-sub{font-size:.67rem;color:rgba(255,255,255,.75);margin-top:3px}
+.sc-num{font-size:1.9rem;font-weight:700;letter-spacing:-1px;line-height:1;color:#fff}
+.sc-sub{font-size:.67rem;color:rgba(255,255,255,.7);margin-top:4px}
 .ring-wrap{position:relative;width:52px;height:52px;flex-shrink:0}
 .ring-wrap canvas{position:absolute;top:0;left:0}
-.ring-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.58rem;font-weight:700;color:#fff;white-space:nowrap}
+.ring-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.58rem;font-weight:700;color:#fff}
 
-/* ── CONTENT GRID ── */
-.cgrid{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-bottom:16px}
-.panel{background:rgba(255,255,255,0.035);border:1px solid var(--border);border-radius:14px;padding:20px}
+/* GRIDS + PANELS */
+.cgrid{display:grid;grid-template-columns:1fr 330px;gap:16px;margin-bottom:16px}
+.cgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.panel{border-radius:22px;padding:20px}
 .panel-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
 .panel-title{font-size:.9rem;font-weight:700}
-.panel-dots{display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.panel-dots{display:flex;flex-direction:column;gap:2px}
 .panel-dots span{width:3px;height:3px;background:var(--muted);border-radius:50%;display:block}
-
-/* tabs */
-.tabs{display:flex;gap:4px;background:var(--bg);border-radius:8px;padding:3px}
-.tab{padding:5px 14px;border-radius:6px;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;color:var(--muted);background:transparent;font-family:var(--font)}
-.tab.active{background:#6366f1;color:#fff}
-
-/* chart */
-.cw{height:240px;position:relative;width:100%}
-.clegend{display:flex;gap:14px;margin-bottom:12px}
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:20px;padding:3px}
+.tab{padding:5px 14px;border-radius:16px;font-size:.72rem;font-weight:600;cursor:pointer;border:none;color:var(--muted2);background:transparent;font-family:var(--font);transition:all .2s}
+.tab.active{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#1a1410}
+.cw{height:260px;position:relative;width:100%}
+.clegend{display:flex;gap:14px}
 .cli{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--muted2)}
 .cld{width:8px;height:8px;border-radius:50%}
-
-/* right panel */
 .rpanel{display:flex;flex-direction:column;gap:14px}
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{border-radius:22px;padding:16px 18px}
+.mini .big{font-size:1.9rem;font-weight:700;letter-spacing:-1px}
+.mini .lbl{font-size:.68rem;color:var(--muted2);margin-top:4px;line-height:1.4}
+.mini .ico{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-bottom:10px}
+.piew{height:230px;position:relative}
 
-/* top ASINs / merchants */
+/* LISTS */
 .rank-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
 .rank-item:last-child{border-bottom:none}
 .rank-n{font-size:.65rem;color:var(--muted);width:18px;font-weight:600;flex-shrink:0}
-.rank-name{flex:1;font-size:.77rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rank-sub{font-size:.62rem;color:var(--muted);font-family:monospace}
-.rank-bar-bg{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
-.rank-bar-fg{height:100%;border-radius:2px}
-.rank-val{font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0}
-
-/* notif cards */
-.nc{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px;cursor:pointer;transition:all .2s;margin-bottom:9px}
+.rank-name{flex:1;font-size:.77rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-bar-bg{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.rank-bar-fg{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--orange),var(--amber))}
+.rank-val{font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0;color:var(--amber)}
+.nc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:all .2s;margin-bottom:9px}
 .nc:last-child{margin-bottom:0}
-.nc:hover{background:var(--surface2);border-color:rgba(99,102,241,.3)}
+.nc:hover{background:var(--surface2);border-color:rgba(245,158,66,.4)}
 .nc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .nc-title{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600}
-.nc-ico{width:26px;height:26px;border-radius:7px;background:rgba(99,102,241,.15);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.nc-ico{width:26px;height:26px;border-radius:8px;background:rgba(245,158,66,.15);display:flex;align-items:center;justify-content:center;font-size:.8rem}
 .nc-sub{font-size:.7rem;color:var(--muted2);line-height:1.45;margin-bottom:8px}
-.nc-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 11px;font-size:.67rem;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s;font-family:var(--font)}
-.nc-btn:hover{background:rgba(255,255,255,.12)}
-
-/* ── SECOND ROW GRID ── */
-.cgrid2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
-
-/* pie / doughnut */
-.piew{height:220px;position:relative}
-
-/* serial returners list */
-.sr-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:9px;margin-bottom:7px;cursor:pointer;transition:all .2s}
-.sr-item:hover{background:var(--surface2);border-color:rgba(244,63,94,.3)}
+.nc-btn{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.67rem;font-weight:600;cursor:pointer;color:var(--text);font-family:var(--font)}
+.sr-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:7px;transition:all .2s}
+.sr-item:hover{background:var(--surface2)}
 .sr-name{font-size:.77rem;font-weight:500}
-.sr-badge{background:rgba(244,63,94,.15);color:#f43f5e;border:1px solid rgba(244,63,94,.25);border-radius:5px;padding:2px 9px;font-size:.65rem;font-weight:700}
+.sr-badge{background:rgba(244,63,94,.15);color:#fb7185;border:1px solid rgba(244,63,94,.25);border-radius:20px;padding:2px 10px;font-size:.65rem;font-weight:700}
+.sr-badge.y{color:var(--amber);background:rgba(245,158,66,.12);border-color:rgba(245,158,66,.3)}
 
-/* ── TABLE ── */
-.tpanel{background:rgba(255,255,255,0.035);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+/* TABLE */
+.tpanel{border-radius:22px;overflow:hidden;margin-bottom:16px}
 .thdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
-.tsbox{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:7px 14px;transition:border-color .2s}
-.tsbox:focus-within{border-color:rgba(99,102,241,.4)}
+.tsbox{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:30px;padding:7px 16px}
+.tsbox:focus-within{border-color:rgba(245,158,66,.6)}
 .tsbox input{background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font);font-size:.8rem;width:200px}
 .tsbox input::placeholder{color:var(--muted)}
 table{width:100%;border-collapse:collapse}
-thead th{font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:12px 20px;text-align:left;background:rgba(255,255,255,.02)}
-tbody tr{border-top:1px solid rgba(255,255,255,.035);cursor:pointer;transition:background .15s}
-tbody tr:hover{background:rgba(99,102,241,.06)}
+thead th{font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:12px 20px;text-align:left;background:rgba(255,255,255,.03)}
+tbody tr{border-top:1px solid rgba(255,255,255,.05);cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(245,158,66,.07)}
 tbody td{padding:13px 20px;font-size:.8rem}
 .td-mono{font-family:monospace;font-size:.68rem;color:var(--muted)}
-.td-asin{font-family:monospace;font-size:.7rem;color:#818cf8;font-weight:700}
-.td-price{font-weight:700;color:#4ade80;text-align:right}
-.td-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:5px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:rgba(99,102,241,.12);color:#a5b4fc;border:1px solid rgba(99,102,241,.2)}
-.td-merchant{font-size:.77rem;font-weight:500}
+.td-asin{font-family:monospace;font-size:.7rem;color:var(--amber);font-weight:700}
+.td-price{font-weight:700;color:#86efac;text-align:right}
+.td-badge{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:rgba(245,158,66,.14);color:var(--amber);border:1px solid rgba(245,158,66,.3)}
 .td-mid{font-family:monospace;font-size:.65rem;color:var(--muted);margin-top:2px}
 
-/* ── SIDE PEEK ── */
-#peek{position:fixed;top:0;right:-460px;width:440px;height:100vh;background:#1a1635;border-left:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;transition:right .45s cubic-bezier(.23,1,.32,1);overflow:hidden}
+/* SIDE PEEK */
+#peek{position:fixed;top:0;right:-460px;width:440px;height:100vh;background:rgba(30,23,18,.82);backdrop-filter:blur(30px);border-left:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;transition:right .45s cubic-bezier(.23,1,.32,1)}
 #peek.open{right:0}
 .pk-top{padding:28px 28px 20px;border-bottom:1px solid var(--border);position:relative}
-.pk-close{position:absolute;top:20px;right:20px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:7px;cursor:pointer;font-size:1.1rem;color:var(--muted);transition:all .2s;background:transparent}
-.pk-close:hover{border-color:#f43f5e;color:#f43f5e}
+.pk-close{position:absolute;top:20px;right:20px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;cursor:pointer;font-size:1.1rem;color:var(--muted);background:transparent}
+.pk-close:hover{border-color:var(--orange);color:var(--orange)}
 .pk-label{font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.pk-val{font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:18px}
-.pk-val.green{color:#4ade80;font-size:1.7rem;font-weight:800;letter-spacing:-1px}
-.pk-val.blue{color:#818cf8;font-family:monospace}
-.pk-val.red{color:#f87171}
-.pk-val.yellow{color:#fbbf24}
+.pk-val{font-size:.95rem;font-weight:600;margin-bottom:18px}
+.pk-val.green{color:#86efac;font-size:1.7rem;font-weight:800;letter-spacing:-1px}
+.pk-val.blue{color:var(--amber);font-family:monospace}
+.pk-val.red{color:#fca5a5}
+.pk-val.yellow{color:#fcd34d}
 .pk-body{padding:24px 28px;flex:1;overflow-y:auto}
 .pk-divider{height:1px;background:var(--border);margin:16px 0}
 .pk-center{text-align:center;font-family:monospace;font-size:.68rem;color:var(--muted)}
 
 ::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.15)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
 
-/* ── ALERTS PANEL ── */
-#alertsPanel{
-  position:fixed;top:60px;right:10px;width:340px;
-  background:#1a1635;border:1px solid var(--border);
-  border-radius:14px;z-index:3000;
-  box-shadow:0 20px 50px rgba(0,0,0,.5);
-  overflow:hidden;
-  transition:opacity .25s ease,transform .25s ease,visibility .25s;
-  opacity:0;visibility:hidden;transform:translateY(-8px);
-}
-#alertsPanel.open{opacity:1;visibility:visible;transform:translateY(0)}
-.ap-hdr{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+/* ALERTS + CHAT */
+#alertsPanel,#chatPanel{position:fixed;background:rgba(30,23,18,.8);backdrop-filter:blur(30px);border:1px solid var(--border);border-radius:22px;z-index:3000;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+#alertsPanel{top:68px;right:16px;width:340px;transform:translateY(-8px)}
+#chatPanel{bottom:20px;right:20px;width:380px;height:520px;display:flex;flex-direction:column;transform:translateY(16px) scale(.97)}
+#alertsPanel.open,#chatPanel.open{opacity:1;visibility:visible;transform:none}
+.ap-hdr{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .ap-title{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px}
-.ap-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;line-height:1;transition:color .2s}
-.ap-close:hover{color:var(--text)}
-.ap-body{max-height:400px;overflow-y:auto;padding:10px}
-.alert-item{display:flex;gap:12px;padding:12px;border-radius:10px;margin-bottom:6px;background:var(--surface);border:1px solid var(--border);transition:all .2s;cursor:default}
-.alert-item:hover{background:var(--surface2)}
-.alert-item:last-child{margin-bottom:0}
-.alert-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ap-close,.chat-close{background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;line-height:1}
+.ap-close:hover,.chat-close:hover{color:var(--text)}
+.ap-body{max-height:420px;overflow-y:auto;padding:10px}
+.alert-item{display:flex;gap:12px;padding:12px;border-radius:14px;margin-bottom:6px;border:1px solid var(--border)}
+.alert-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
 .alert-text{flex:1;min-width:0}
-.alert-title{font-size:.78rem;font-weight:600;color:var(--text);margin-bottom:3px}
+.alert-title{font-size:.78rem;font-weight:600}
 .alert-sub{font-size:.68rem;color:var(--muted2);line-height:1.4}
-.alert-time{font-size:.6rem;color:var(--muted);margin-top:4px}
 .alert-empty{text-align:center;padding:30px 20px;color:var(--muted);font-size:.8rem}
-
-/* ── CHAT PANEL ── */
-#chatPanel{
-  position:fixed;bottom:20px;right:20px;width:380px;height:520px;
-  background:#1a1635;border:1px solid var(--border);
-  border-radius:16px;z-index:3000;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);
-  display:flex;flex-direction:column;overflow:hidden;
-  transition:opacity .3s ease,transform .3s ease,visibility .3s;
-  opacity:0;visibility:hidden;transform:translateY(16px) scale(.97);
-}
-#chatPanel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .chat-hdr{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
-.chat-hdr-ico{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.chat-hdr-ico{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center}
 .chat-hdr-info{flex:1}
 .chat-hdr-title{font-size:.82rem;font-weight:700}
 .chat-hdr-sub{font-size:.6rem;color:var(--muted);margin-top:1px}
-.chat-close{background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;transition:color .2s;line-height:1}
-.chat-close:hover{color:var(--text)}
 .chat-key-bar{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-shrink:0}
-.chat-key-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 11px;color:var(--text);font-family:var(--font);font-size:.72rem;outline:none;transition:border-color .2s}
-.chat-key-input:focus{border-color:rgba(99,102,241,.5)}
-.chat-key-input::placeholder{color:var(--muted)}
-.chat-key-btn{background:#6366f1;border:none;border-radius:8px;padding:7px 12px;color:#fff;font-size:.7rem;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .2s;white-space:nowrap}
-.chat-key-btn:hover{background:#4f46e5}
+.chat-key-input,.chat-input{flex:1;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:20px;padding:8px 14px;color:var(--text);font-family:var(--font);font-size:.75rem;outline:none}
+.chat-key-input:focus,.chat-input:focus{border-color:rgba(245,158,66,.6)}
+.chat-key-btn{background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;border-radius:20px;padding:7px 14px;color:#1a1410;font-size:.7rem;font-weight:700;cursor:pointer;font-family:var(--font)}
 .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.chat-bubble{max-width:85%;padding:10px 13px;border-radius:12px;font-size:.78rem;line-height:1.55;}
-.chat-bubble.user{align-self:flex-end;background:#6366f1;color:#fff;border-bottom-right-radius:4px}
-.chat-bubble.ai{align-self:flex-start;background:var(--surface2);color:var(--text);border-bottom-left-radius:4px;border:1px solid var(--border)}
-.chat-bubble.ai.typing{opacity:.6}
+.chat-bubble{max-width:85%;padding:10px 13px;border-radius:16px;font-size:.78rem;line-height:1.55}
+.chat-bubble.user{align-self:flex-end;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#1a1410;border-bottom-right-radius:4px}
+.chat-bubble.ai{align-self:flex-start;background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-bubble.typing{opacity:.6}
 .chat-bar{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px;flex-shrink:0}
-.chat-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 13px;color:var(--text);font-family:var(--font);font-size:.8rem;outline:none;resize:none;height:38px;transition:border-color .2s}
-.chat-input:focus{border-color:rgba(99,102,241,.4)}
-.chat-input::placeholder{color:var(--muted)}
-.chat-send{width:38px;height:38px;background:#6366f1;border:none;border-radius:10px;color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
-.chat-send:hover{background:#4f46e5;box-shadow:0 0 14px rgba(99,102,241,.4)}
+.chat-send{width:38px;height:38px;background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;border-radius:50%;color:#1a1410;font-size:1rem;cursor:pointer;flex-shrink:0}
 .chat-send:disabled{background:var(--surface);color:var(--muted);cursor:not-allowed}
 </style>
 </head>
 <body>
 
-<!-- LOADER -->
 <div id="loader">
   <div class="ld-logo"><span>R</span>eturns Master Pro</div>
   <div class="ld-bar"><div class="ld-fill"></div></div>
@@ -273,7 +227,7 @@ tbody td{padding:13px 20px;font-size:.8rem}
 <div id="peek">
   <div class="pk-top">
     <div class="pk-label">Order ID</div>
-    <div id="pk-order" style="font-size:1.1rem;font-weight:800;letter-spacing:-.5px;margin-bottom:0">—</div>
+    <div id="pk-order" style="font-size:1.1rem;font-weight:800">—</div>
     <button class="pk-close" onclick="closePeek()">×</button>
   </div>
   <div class="pk-body">
@@ -294,1108 +248,543 @@ tbody td{padding:13px 20px;font-size:.8rem}
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="logo"><em>R</em>ETURNS MASTER</div>
-  <div class="tsearch">
+  <div class="tsearch glass">
     <span style="color:var(--muted)">🔍</span>
-    <input id="topSearch" placeholder="Search order, ASIN, merchant…" oninput="renderTable()">
+    <input id="topSearch" placeholder="Search order, ASIN, merchant…">
   </div>
   <div class="tright">
-    <div class="ibtn ibtn-alerts" title="Smart Alerts" onclick="toggleAlerts()" style="position:relative">
-      🔔
-      <span id="alertBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:#f43f5e;color:#fff;font-size:.5rem;font-weight:800;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;border:2px solid var(--sidebar)">0</span>
+    <div class="ibtn glass" title="Smart Alerts" onclick="toggleAlerts()" style="position:relative">🔔
+      <span id="alertBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--orange);color:#1a1410;font-size:.5rem;font-weight:800;border-radius:50%;width:16px;height:16px;align-items:center;justify-content:center">0</span>
     </div>
-    <div class="ibtn" title="AI Analyst" onclick="toggleChat()">💬</div>
-    <div class="ibtn" title="Sync" onclick="window.location.reload()">🔄</div>
+    <div class="ibtn glass" title="AI Analyst" onclick="toggleChat()">💬</div>
+    <div class="ibtn glass" title="Sync" onclick="window.location.reload()">🔄</div>
     <div class="sep"></div>
-    <div class="uchip">
-      <div class="uavatar">YA</div>
-      <span>Youssef</span>
-      <span style="color:var(--muted);font-size:.7rem;margin-left:2px">▾</span>
-    </div>
+    <div class="uchip glass"><div class="uavatar">YA</div><span>Youssef</span><span style="color:var(--muted);font-size:.7rem">▾</span></div>
   </div>
 </div>
 
-<!-- LAYOUT -->
 <div class="layout">
-
-  <!-- SIDEBAR -->
   <nav class="sidebar">
     <div class="sec-label">Menu</div>
     <div class="nitem active" onclick="showSection('dashboard')"><span class="ni">🏠</span> Dashboard</div>
     <div class="nitem" onclick="showSection('asin')"><span class="ni">📦</span> ASIN Analysis</div>
     <div class="nitem" onclick="showSection('merchants')"><span class="ni">🏢</span> Merchants</div>
     <div class="nitem" onclick="showSection('logs')"><span class="ni">📋</span> Full Logs</div>
-
     <div class="sec-label">Manage</div>
     <div class="nitem" onclick="showSection('issues')"><span class="ni">⚠️</span> Issues / ROAD</div>
     <div class="nitem" onclick="showSection('serial')"><span class="ni">🚨</span> Serial Returners</div>
-
     <div class="sec-label">Filters</div>
     <div class="sb-filter">
       <select id="merchantFilter" class="sb-select" onchange="updateUI()"></select>
-      <input type="date" id="startDate" class="sb-input" onchange="updateUI()" placeholder="From date">
-      <input type="date" id="endDate" class="sb-input" onchange="updateUI()" placeholder="To date">
+      <input type="date" id="startDate" class="sb-input" onchange="updateUI()">
+      <input type="date" id="endDate" class="sb-input" onchange="updateUI()">
       <button class="sb-btn outline" onclick="clearFilters()">✕ Clear Filters</button>
       <button class="sb-btn primary" onclick="exportCSV()">↑ Export CSV</button>
     </div>
   </nav>
 
-  <!-- MAIN CONTENT -->
   <main class="main" id="mainContent">
 
-    <!-- ── DASHBOARD SECTION ── -->
+    <!-- DASHBOARD -->
     <div id="sec-dashboard">
       <div class="ph">
-        <div class="ph-title">Dashboard</div>
+        <div><div class="ph-title">Hello, Youssef! 👋</div><div class="ph-sub">Here's what's happening with your returns</div></div>
         <div class="ph-right">
           <div class="ph-btn" onclick="showSection('logs')">📋 View All Logs</div>
           <div class="ph-btn primary" onclick="exportCSV()">↑ Export</div>
         </div>
       </div>
 
-      <!-- STAT CARDS -->
       <div class="scards">
-        <div class="scard c1">
-          <div class="sc-top">
-            <div class="sc-label">🔒 Daily Savings</div>
-            <div class="sc-menu"><span></span><span></span><span></span></div>
-          </div>
-          <div class="sc-bot">
-            <div><div class="sc-num" id="dailyTotal">0</div><div class="sc-sub" id="dailySub">0 orders today</div></div>
-            <div class="ring-wrap"><canvas id="ring1" width="52" height="52"></canvas><div class="ring-pct" id="rlbl1">0%</div></div>
-          </div>
+        <div class="scard glass c1">
+          <div class="sc-top"><div class="sc-label">Daily Savings</div><div class="sc-menu"><span></span><span></span><span></span></div></div>
+          <div class="sc-bot"><div><div class="sc-num" id="dailyTotal">0</div><div class="sc-sub" id="dailySub">0 orders today</div></div>
+            <div class="ring-wrap"><canvas id="ring1" width="52" height="52"></canvas><div class="ring-pct" id="rlbl1">0%</div></div></div>
         </div>
-        <div class="scard c2">
-          <div class="sc-top">
-            <div class="sc-label">🔒 Monthly Recovery</div>
-            <div class="sc-menu"><span></span><span></span><span></span></div>
-          </div>
-          <div class="sc-bot">
-            <div><div class="sc-num" id="monthlyTotal">0</div><div class="sc-sub" id="monthlySub">0 orders this month</div></div>
-            <div class="ring-wrap"><canvas id="ring2" width="52" height="52"></canvas><div class="ring-pct" id="rlbl2">0%</div></div>
-          </div>
+        <div class="scard glass">
+          <div class="sc-top"><div class="sc-label">Monthly Recovery</div><div class="sc-menu"><span></span><span></span><span></span></div></div>
+          <div class="sc-bot"><div><div class="sc-num" id="monthlyTotal">0</div><div class="sc-sub" id="monthlySub">0 orders this month</div></div>
+            <div class="ring-wrap"><canvas id="ring2" width="52" height="52"></canvas><div class="ring-pct" id="rlbl2">0%</div></div></div>
         </div>
-        <div class="scard c3">
-          <div class="sc-top">
-            <div class="sc-label">🔒 Annual Saved</div>
-            <div class="sc-menu"><span></span><span></span><span></span></div>
-          </div>
-          <div class="sc-bot">
-            <div><div class="sc-num" id="yearlyTotal">0</div><div class="sc-sub" id="yearlySub">0 orders this year</div></div>
-            <div class="ring-wrap"><canvas id="ring3" width="52" height="52"></canvas><div class="ring-pct" id="rlbl3">0%</div></div>
-          </div>
+        <div class="scard glass">
+          <div class="sc-top"><div class="sc-label">Annual Saved</div><div class="sc-menu"><span></span><span></span><span></span></div></div>
+          <div class="sc-bot"><div><div class="sc-num" id="yearlyTotal">0</div><div class="sc-sub" id="yearlySub">0 orders this year</div></div>
+            <div class="ring-wrap"><canvas id="ring3" width="52" height="52"></canvas><div class="ring-pct" id="rlbl3">0%</div></div></div>
         </div>
-        <div class="scard c4">
-          <div class="sc-top">
-            <div class="sc-label">🔒 Total Items</div>
-            <div class="sc-menu"><span></span><span></span><span></span></div>
-          </div>
-          <div class="sc-bot">
-            <div><div class="sc-num" id="totalItems">0</div><div class="sc-sub">items in dataset</div></div>
-            <div class="ring-wrap"><canvas id="ring4" width="52" height="52"></canvas><div class="ring-pct" id="rlbl4">0%</div></div>
-          </div>
+        <div class="scard glass">
+          <div class="sc-top"><div class="sc-label">Total Items</div><div class="sc-menu"><span></span><span></span><span></span></div></div>
+          <div class="sc-bot"><div><div class="sc-num" id="totalItems">0</div><div class="sc-sub">items in dataset</div></div>
+            <div class="ring-wrap"><canvas id="ring4" width="52" height="52"></canvas><div class="ring-pct" id="rlbl4">0%</div></div></div>
         </div>
       </div>
 
-      <!-- ROW 1: Trend + Right panel -->
       <div class="cgrid">
-        <div class="panel" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="panel glass" style="display:flex;flex-direction:column;gap:16px">
           <div class="panel-hdr" style="margin-bottom:0">
             <div class="panel-title">Returns Over Time</div>
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-              <div class="clegend">
-                <div class="cli"><div class="cld" style="background:#6366f1"></div>Value (EGP)</div>
-                <div class="cli"><div class="cld" style="background:#06b6d4"></div>Orders</div>
-              </div>
-              <div class="tabs">
-                <button class="tab active" id="btn-monthly" onclick="switchView('monthly')">Monthly</button>
-                <button class="tab" id="btn-quarterly" onclick="switchView('quarterly')">Quarterly</button>
-              </div>
+            <div class="tabs">
+              <button class="tab active" id="btn-monthly" onclick="switchView('monthly')">Monthly</button>
+              <button class="tab" id="btn-quarterly" onclick="switchView('quarterly')">Quarterly</button>
             </div>
           </div>
           <div class="cw"><canvas id="timeChart"></canvas></div>
-          <!-- Fill space below chart with quick merchant summary -->
-          <div style="border-top:1px solid var(--border);padding-top:14px;">
-            <div style="font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Top Merchants This Period</div>
-            <div id="chartBottomMerchants" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
+          <div style="border-top:1px solid var(--border);padding-top:14px">
+            <div style="font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Top Merchants This Period</div>
+            <div id="chartBottomMerchants" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
           </div>
         </div>
-
         <div class="rpanel">
-          <div class="panel">
-            <div class="panel-hdr">
-              <div class="panel-title">Top ASINs</div>
-              <div class="panel-dots"><span></span><span></span><span></span></div>
-            </div>
+          <div class="mini2">
+            <div class="mini glass"><div class="ico">📦</div><div class="big" id="miniOrders">0</div><div class="lbl">orders in view</div></div>
+            <div class="mini glass"><div class="ico">🏢</div><div class="big" id="miniMerchants">0</div><div class="lbl">unique merchants</div></div>
+          </div>
+          <div class="panel glass">
+            <div class="panel-hdr"><div class="panel-title">Top ASINs</div><div class="panel-dots"><span></span><span></span><span></span></div></div>
             <div id="topAsinMini"></div>
           </div>
-          <div class="panel">
-            <div class="panel-hdr">
-              <div class="panel-title">Quick Actions</div>
-            </div>
-            <div class="nc" onclick="showSection('merchants')">
-              <div class="nc-top"><div class="nc-title"><div class="nc-ico">🏢</div>Merchant Rankings</div><span style="color:var(--muted)">›</span></div>
-              <div class="nc-sub">View top merchants by return value and frequency</div>
-              <button class="nc-btn">View all</button>
-            </div>
-            <div class="nc" onclick="showSection('serial')">
-              <div class="nc-top"><div class="nc-title"><div class="nc-ico">🚨</div>Serial Returners</div><span style="color:var(--muted)">›</span></div>
-              <div class="nc-sub">Merchants with highest return frequency</div>
-              <button class="nc-btn">View list</button>
-            </div>
+          <div class="panel glass">
+            <div class="panel-hdr"><div class="panel-title">Quick Actions</div></div>
+            <div class="nc" onclick="showSection('merchants')"><div class="nc-top"><div class="nc-title"><div class="nc-ico">🏢</div>Merchant Rankings</div><span style="color:var(--muted)">›</span></div><div class="nc-sub">Top merchants by return value</div><button class="nc-btn">View all</button></div>
+            <div class="nc" onclick="showSection('serial')"><div class="nc-top"><div class="nc-title"><div class="nc-ico">🚨</div>Serial Returners</div><span style="color:var(--muted)">›</span></div><div class="nc-sub">Highest return frequency</div><button class="nc-btn">View list</button></div>
           </div>
         </div>
       </div>
 
-      <!-- ROW 2: Pie charts + serial returners -->
       <div class="cgrid2">
-        <div class="panel">
-          <div class="panel-hdr"><div class="panel-title">Root Cause Analysis</div></div>
-          <div class="piew"><canvas id="issueChart"></canvas></div>
-        </div>
-        <div class="panel">
-          <div class="panel-hdr"><div class="panel-title">ROAD Summary</div></div>
-          <div class="piew"><canvas id="roadChart"></canvas></div>
-        </div>
-        <div class="panel">
-          <div class="panel-hdr"><div class="panel-title">🚨 Serial Returners</div></div>
-          <div id="serialMini" style="overflow-y:auto;max-height:180px"></div>
-        </div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">Root Cause Analysis</div></div><div class="piew"><canvas id="issueChart"></canvas></div></div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">ROAD Summary</div></div><div class="piew"><canvas id="roadChart"></canvas></div></div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">🚨 Serial Returners</div></div><div id="serialMini" style="overflow-y:auto;max-height:200px"></div></div>
       </div>
 
-      <!-- TABLE preview -->
-      <div class="tpanel">
+      <div class="tpanel glass">
         <div class="thdr">
-          <div>
-            <div class="panel-title">Recent Logs</div>
-            <div style="font-size:.68rem;color:var(--muted);margin-top:2px">Latest 25 entries — <span style="color:#818cf8;cursor:pointer" onclick="showSection('logs')">see all →</span></div>
-          </div>
-          <div class="tsbox">
-            <span style="color:var(--muted)">⌕</span>
-            <input id="tableSearch" placeholder="Search order, ASIN, merchant…" oninput="renderTable()">
-          </div>
+          <div><div class="panel-title">Recent Logs</div><div style="font-size:.68rem;color:var(--muted);margin-top:2px">Latest 25 — <span style="color:var(--amber);cursor:pointer" onclick="showSection('logs')">see all →</span></div></div>
+          <div class="tsbox"><span style="color:var(--muted)">⌕</span><input id="tableSearch" placeholder="Search order, ASIN, merchant…"></div>
         </div>
-        <div style="overflow-x:auto">
-          <table><thead><tr>
-            <th>Date</th><th>Order ID</th><th>ASIN</th><th>Merchant</th><th style="text-align:right">Value (EGP)</th><th style="text-align:center">Status</th>
-          </tr></thead>
-          <tbody id="tableBody"></tbody></table>
-        </div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Order ID</th><th>ASIN</th><th>Merchant</th><th style="text-align:right">Value (EGP)</th><th style="text-align:center">Status</th></tr></thead><tbody id="tableBody"></tbody></table></div>
       </div>
-    </div><!-- /dashboard -->
+    </div>
 
-    <!-- ── ASIN SECTION ── -->
+    <!-- ASIN -->
     <div id="sec-asin" style="display:none">
       <div class="ph"><div class="ph-title">📦 ASIN Analysis</div><div class="ph-btn" onclick="showSection('dashboard')">← Back</div></div>
-      <div class="panel" style="margin-bottom:16px">
-        <div class="panel-hdr"><div class="panel-title">Top 20 ASINs by Total Value</div></div>
-        <div id="fullAsinList"></div>
-      </div>
+      <div class="panel glass"><div class="panel-hdr"><div class="panel-title">Top 20 ASINs by Total Value</div></div><div id="fullAsinList"></div></div>
     </div>
 
-    <!-- ── MERCHANTS SECTION ── -->
+    <!-- MERCHANTS -->
     <div id="sec-merchants" style="display:none">
       <div class="ph"><div class="ph-title">🏢 Merchant Rankings</div><div class="ph-btn" onclick="showSection('dashboard')">← Back</div></div>
-      <div class="panel" style="margin-bottom:16px">
-        <div class="panel-hdr"><div class="panel-title">Top 20 Merchants by Total Value</div></div>
-        <div id="fullMerchantList"></div>
-      </div>
+      <div class="panel glass"><div class="panel-hdr"><div class="panel-title">Top 20 Merchants by Total Value</div></div><div id="fullMerchantList"></div></div>
     </div>
 
-    <!-- ── ISSUES / ROAD SECTION ── -->
+    <!-- ISSUES -->
     <div id="sec-issues" style="display:none">
       <div class="ph"><div class="ph-title">⚠️ Issues & ROAD</div><div class="ph-btn" onclick="showSection('dashboard')">← Back</div></div>
-      <!-- Row 1: 3 existing cards -->
-      <div class="cgrid2" style="margin-bottom:16px">
-        <div class="panel">
-          <div class="panel-hdr"><div class="panel-title">Root Cause Breakdown</div></div>
-          <div style="height:260px;position:relative"><canvas id="issueChart2"></canvas></div>
-        </div>
-        <div class="panel">
-          <div class="panel-hdr"><div class="panel-title">ROAD Distribution</div></div>
-          <div style="height:260px;position:relative"><canvas id="roadChart2"></canvas></div>
-        </div>
-        <div class="panel">
-          <div class="panel-hdr"><div class="panel-title">Issue Counts</div></div>
-          <div id="issueCounts" style="overflow-y:auto;max-height:260px"></div>
-        </div>
+      <div class="cgrid2">
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">Root Cause Breakdown</div></div><div style="height:260px;position:relative"><canvas id="issueChart2"></canvas></div></div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">ROAD Distribution</div></div><div style="height:260px;position:relative"><canvas id="roadChart2"></canvas></div></div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">Issue Counts</div></div><div id="issueCounts" style="overflow-y:auto;max-height:260px"></div></div>
       </div>
-      <!-- Row 2: 2 new cards -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <div class="panel">
-          <div class="panel-hdr">
-            <div class="panel-title">📅 Orders Per Month</div>
-            <div style="font-size:.68rem;color:var(--muted)">2026 — monthly order count</div>
-          </div>
-          <div style="height:240px;position:relative"><canvas id="monthlyOrdersChart"></canvas></div>
-        </div>
-        <div class="panel">
-          <div class="panel-hdr">
-            <div class="panel-title">📋 Monthly Breakdown</div>
-            <div style="font-size:.68rem;color:var(--muted)">Orders & value per month</div>
-          </div>
-          <div id="monthlyOrdersList" style="overflow-y:auto;max-height:260px"></div>
-        </div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">📅 Orders Per Month</div><div style="font-size:.68rem;color:var(--muted)">2026</div></div><div style="height:240px;position:relative"><canvas id="monthlyOrdersChart"></canvas></div></div>
+        <div class="panel glass"><div class="panel-hdr"><div class="panel-title">📋 Monthly Breakdown</div></div><div id="monthlyOrdersList" style="overflow-y:auto;max-height:260px"></div></div>
       </div>
     </div>
 
-    <!-- ── SERIAL RETURNERS SECTION ── -->
+    <!-- SERIAL -->
     <div id="sec-serial" style="display:none">
       <div class="ph"><div class="ph-title">🚨 Serial Returners</div><div class="ph-btn" onclick="showSection('dashboard')">← Back</div></div>
-      <div class="panel">
-        <div class="panel-hdr"><div class="panel-title">Merchants ranked by return frequency</div></div>
-        <div id="fullSerialList"></div>
-      </div>
+      <div class="panel glass"><div class="panel-hdr"><div class="panel-title">Merchants ranked by return frequency</div></div><div id="fullSerialList"></div></div>
     </div>
 
-    <!-- ── FULL LOGS SECTION ── -->
+    <!-- LOGS -->
     <div id="sec-logs" style="display:none">
       <div class="ph"><div class="ph-title">📋 Full Logs</div><div class="ph-btn" onclick="showSection('dashboard')">← Back</div></div>
-      <div class="tpanel">
-        <div class="thdr">
-          <div class="panel-title">All Entries</div>
-          <div class="tsbox">
-            <span style="color:var(--muted)">⌕</span>
-            <input id="fullSearch" placeholder="Search order, ASIN, merchant…" oninput="renderFullTable()">
-          </div>
-        </div>
-        <div style="overflow-x:auto">
-          <table><thead><tr>
-            <th>Date</th><th>Order ID</th><th>ASIN</th><th>Merchant</th><th>Issue</th><th>ROAD</th><th style="text-align:right">Value (EGP)</th><th style="text-align:center">Status</th>
-          </tr></thead>
-          <tbody id="fullTableBody"></tbody></table>
-        </div>
+      <div class="tpanel glass">
+        <div class="thdr"><div class="panel-title">All Entries</div><div class="tsbox"><span style="color:var(--muted)">⌕</span><input id="fullSearch" placeholder="Search order, ASIN, merchant…"></div></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Order ID</th><th>ASIN</th><th>Merchant</th><th>Issue</th><th>ROAD</th><th style="text-align:right">Value (EGP)</th><th style="text-align:center">Status</th></tr></thead><tbody id="fullTableBody"></tbody></table></div>
       </div>
     </div>
-
   </main>
 </div>
 
-<script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFAht24zvBJ4o0DddZyqFtaBrl3K06_R7bnagwxFM5VhuC70jIZKbxCQuk9UF5-qOU/exec";
-let allData = [], filteredData = [];
-let charts = {}, currentView = 'monthly', currentSection = 'dashboard';
+<!-- ALERTS -->
+<div id="alertsPanel">
+  <div class="ap-hdr"><div class="ap-title">🔔 Smart Alerts <span id="alertCount" style="background:rgba(245,158,66,.15);color:var(--amber);border:1px solid rgba(245,158,66,.3);border-radius:20px;padding:1px 8px;font-size:.65rem;font-weight:700">0</span></div><button class="ap-close" onclick="toggleAlerts()">×</button></div>
+  <div class="ap-body" id="alertsBody"><div class="alert-empty">Loading alerts…</div></div>
+</div>
 
-// ── INIT ──
-window.onload = () => {
+<!-- CHAT -->
+<div id="chatPanel">
+  <div class="chat-hdr"><div class="chat-hdr-ico">🤖</div><div class="chat-hdr-info"><div class="chat-hdr-title">AI Returns Analyst</div><div class="chat-hdr-sub">Gemini 2.0 Flash — اسأل بالعربي أو الإنجليزي</div></div><button class="chat-close" onclick="toggleChat()">×</button></div>
+  <div class="chat-key-bar" id="chatKeyBar" style="display:none"><input class="chat-key-input" id="apiKeyInput" type="password" placeholder="أدخل Gemini API Key"><button class="chat-key-btn" onclick="saveApiKey()">حفظ</button></div>
+  <div class="chat-msgs" id="chatMsgs"><div class="chat-bubble ai">مرحباً! 👋 أنا محلل الـ Returns بتاعك.<br><br>اسألني عن بياناتك زي:<br>• "إيه أكتر تاجر مشكلة؟"<br>• "وضّح ليا تريند المرتجعات"<br>• "Which ASIN has the highest value?"</div></div>
+  <div class="chat-bar"><input class="chat-input" id="chatInput" placeholder="اكتب سؤالك هنا…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"><button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button></div>
+</div>
+
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyFAht24zvBJ4o0DddZyqFtaBrl3K06_R7bnagwxFM5VhuC70jIZKbxCQuk9UF5-qOU/exec";
+let allData=[],filteredData=[],charts={},currentView='monthly',currentSection='dashboard';
+const FONT={family:'Plus Jakarta Sans',size:10};
+const TIP={backgroundColor:'rgba(30,23,18,.92)',borderColor:'rgba(255,255,255,.12)',borderWidth:1,padding:10};
+const PAL=['#f59e42','#facc15','#34d399','#60a5fa','#f87171','#a78bfa'];
+
+window.onload=()=>{
   fetchData();
-  setTimeout(() => document.getElementById('loader').classList.add('gone'), 2800);
-  document.addEventListener('keydown', e => { if(e.key==='Escape') closePeek(); });
+  setTimeout(()=>document.getElementById('loader').classList.add('gone'),2800);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePeek()});
 };
 
-// ── FETCH ──
-async function fetchData() {
-  try {
-    const res = await fetch(SCRIPT_URL);
-    const raw = await res.json();
-    allData = raw.map(item => {
-      let d = (item.date||item.Date||'').toString();
-      d = d.includes('T') ? d.split('T')[0] : d.split(' ')[0];
-      let action = item.action||item.Action||'Done';
-      if (action.toLowerCase()==='pending') action = 'Done';
-      return {
-        date: d,
-        orderId: String(item.orderId||item['Order ID']||''),
-        asin: String(item.asin||item.ASIN||'').toUpperCase(),
-        price: parseFloat(item.price||item.Price||0),
-        merchantId: String(item.merchantId||item['Merchant ID']||'N/A'),
-        merchantName: String(item.merchantName||item['Merchant Name']||'N/A'),
-        issue: String(item.issue||item.Issue||'Unknown'),
-        road: String(item.road||item.Road||'N/A'),
-        action
-      };
+async function fetchData(){
+  try{
+    const raw=await (await fetch(SCRIPT_URL)).json();
+    allData=raw.map(i=>{
+      let d=(i.date||i.Date||'').toString();
+      d=d.includes('T')?d.split('T')[0]:d.split(' ')[0];
+      let action=i.action||i.Action||'Done';
+      if(action.toLowerCase()==='pending')action='Done';
+      return{date:d,orderId:String(i.orderId||i['Order ID']||''),asin:String(i.asin||i.ASIN||'').toUpperCase(),
+        price:parseFloat(i.price||i.Price||0),merchantId:String(i.merchantId||i['Merchant ID']||'N/A'),
+        merchantName:String(i.merchantName||i['Merchant Name']||'N/A'),issue:String(i.issue||i.Issue||'Unknown'),
+        road:String(i.road||i.Road||'N/A'),action};
     });
-    buildMerchantSelect();
-    updateUI();
-    buildAlertBadge();
-  } catch(e) { console.error('Fetch error:', e); }
+    buildMerchantSelect();updateUI();buildAlertBadge();
+  }catch(e){console.error('Fetch error:',e)}
 }
 
-// ── FILTERS ──
-function buildMerchantSelect() {
-  const sel = document.getElementById('merchantFilter');
-  const names = [...new Set(allData.map(e=>e.merchantName))].sort();
-  sel.innerHTML = '<option value="all">🌐 All Merchants</option>';
-  names.forEach(n => sel.innerHTML += `<option value="${n}">${n}</option>`);
+function buildMerchantSelect(){
+  const sel=document.getElementById('merchantFilter');
+  sel.innerHTML='<option value="all">🌐 All Merchants</option>';
+  [...new Set(allData.map(e=>e.merchantName))].sort().forEach(n=>sel.innerHTML+=`<option value="${n}">${n}</option>`);
 }
-
-function clearFilters() {
-  document.getElementById('merchantFilter').value = 'all';
-  document.getElementById('startDate').value = '';
-  document.getElementById('endDate').value = '';
+function clearFilters(){
+  document.getElementById('merchantFilter').value='all';
+  document.getElementById('startDate').value='';
+  document.getElementById('endDate').value='';
   updateUI();
 }
-
-function getFiltered() {
-  const m = document.getElementById('merchantFilter').value;
-  const s = document.getElementById('startDate').value;
-  const e = document.getElementById('endDate').value;
-  let data = allData;
-  if (m !== 'all') data = data.filter(x => x.merchantName === m);
-  if (s) data = data.filter(x => x.date >= s);
-  if (e) data = data.filter(x => x.date <= e);
-  return data;
+function getFiltered(){
+  const m=document.getElementById('merchantFilter').value,s=document.getElementById('startDate').value,e=document.getElementById('endDate').value;
+  let d=allData;
+  if(m!=='all')d=d.filter(x=>x.merchantName===m);
+  if(s)d=d.filter(x=>x.date>=s);
+  if(e)d=d.filter(x=>x.date<=e);
+  return d;
 }
 
-// ── MAIN UPDATE ──
-function updateUI() {
-  filteredData = getFiltered();
-  updateStats(filteredData);
-  renderTimeChart(filteredData);
-  renderPies(filteredData);
-  renderTopAsinMini(filteredData);
-  renderChartBottomMerchants(filteredData);
-  renderSerialMini(filteredData);
-  renderTable();
-  // If on a sub-section, refresh it too
-  if (currentSection === 'asin') renderFullAsin(filteredData);
-  if (currentSection === 'merchants') renderFullMerchants(filteredData);
-  if (currentSection === 'issues') renderIssuesSection(filteredData);
-  if (currentSection === 'serial') renderFullSerial(filteredData);
-  if (currentSection === 'logs') renderFullTable();
+function updateUI(){
+  filteredData=getFiltered();
+  updateStats(filteredData);renderTimeChart(filteredData);renderPies(filteredData);
+  renderTopAsinMini(filteredData);renderChartBottomMerchants(filteredData);renderSerialMini(filteredData);renderTable();
+  if(currentSection==='asin')renderFullAsin(filteredData);
+  if(currentSection==='merchants')renderFullMerchants(filteredData);
+  if(currentSection==='issues')renderIssuesSection(filteredData);
+  if(currentSection==='serial')renderFullSerial(filteredData);
+  if(currentSection==='logs')renderFullTable();
 }
 
-// ── STATS ──
-function updateStats(data) {
-  const now = new Date();
-  const today = now.toLocaleDateString('en-CA');
-  const yr = now.getFullYear(), mo = now.getMonth()+1;
+function updateStats(data){
+  const now=new Date(),today=now.toLocaleDateString('en-CA'),yr=now.getFullYear(),mo=now.getMonth()+1;
   let dv=0,dc=0,mv=0,mc=0,yv=0,yc=0;
-  let totalVal = data.reduce((s,x)=>s+x.price,0);
-
-  data.forEach(x => {
-    const p = x.date.split('-');
-    if (x.date === today) { dv+=x.price; dc++; }
-    if (parseInt(p[0])===yr) { yv+=x.price; yc++;
-      if (parseInt(p[1])===mo) { mv+=x.price; mc++; }
-    }
-  });
-
-  set('dailyTotal', fmtNum(dv));
-  set('monthlyTotal', fmtNum(mv));
-  set('yearlyTotal', fmtNum(yv));
-  set('totalItems', data.length.toLocaleString());
-  set('dailySub', dc + ' orders today');
-  set('monthlySub', mc + ' orders this month');
-  set('yearlySub', yc + ' orders this year');
-
-  const max = Math.max(dv, mv, yv, 1);
-  drawRing('ring1','rlbl1', pct(dv,max), '#818cf8');
-  drawRing('ring2','rlbl2', pct(mv,max), '#22d3ee');
-  drawRing('ring3','rlbl3', pct(yv,max), '#c084fc');
-  drawRing('ring4','rlbl4', pct(data.length, Math.max(allData.length,1)), '#fb7185');
-}
-
-function pct(a,b){ return Math.round((a/Math.max(b,1))*100); }
-function fmtNum(n){
-  if(n>=1000000000) return (n/1000000000).toFixed(2)+'B';
-  if(n>=1000000)    return (n/1000000).toFixed(2)+'M';
-  if(n>=1000)       return (n/1000).toFixed(1)+'K';
-  return n.toLocaleString();
-}
-function set(id,v){ const el=document.getElementById(id); if(el) el.textContent=v; }
-
-// ── RING DRAW ──
-function drawRing(id, lblId, p, color) {
-  const c = document.getElementById(id);
-  if (!c) return;
-  const ctx = c.getContext('2d');
-  ctx.clearRect(0,0,52,52);
-  const cx=26,cy=26,r=20,lw=4.5;
-  ctx.beginPath(); ctx.arc(cx,cy,r,-Math.PI/2,Math.PI*1.5);
-  ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.stroke();
-  const end = -Math.PI/2 + (p/100)*Math.PI*2;
-  ctx.beginPath(); ctx.arc(cx,cy,r,-Math.PI/2,end);
-  ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.stroke();
-  const lbl = document.getElementById(lblId);
-  if (lbl) lbl.textContent = p+'%';
-}
-
-// ── TIME CHART ──
-function renderTimeChart(data) {
-  const labels = currentView==='monthly'
-    ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-    : ['Q1','Q2','Q3','Q4'];
-  const vals = Array(labels.length).fill(0);
-  const cnts = Array(labels.length).fill(0);
-
-  data.forEach(x => {
-    const p = x.date.split('-');
-    if (parseInt(p[0])===2026) {
-      const mi = parseInt(p[1])-1;
-      const idx = currentView==='monthly' ? mi : Math.floor(mi/3);
-      if (idx>=0 && idx<vals.length) { vals[idx]+=x.price; cnts[idx]++; }
-    }
-  });
-
-  if (charts.time) charts.time.destroy();
-  const ctx = document.getElementById('timeChart').getContext('2d');
-  const g1=ctx.createLinearGradient(0,0,0,180); g1.addColorStop(0,'rgba(99,102,241,.25)'); g1.addColorStop(1,'rgba(99,102,241,0)');
-  const g2=ctx.createLinearGradient(0,0,0,180); g2.addColorStop(0,'rgba(6,182,212,.2)'); g2.addColorStop(1,'rgba(6,182,212,0)');
-
-  charts.time = new Chart(ctx, {
-    type:'line',
-    data:{ labels, datasets:[
-      { label:'Value EGP', data:vals, borderColor:'#6366f1', backgroundColor:g1, fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#6366f1', borderWidth:2 },
-      { label:'Orders', data:cnts, borderColor:'#06b6d4', backgroundColor:g2, fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#06b6d4', borderWidth:2 }
-    ]},
-    options:{
-      maintainAspectRatio:false,
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          backgroundColor:'rgba(22,15,58,.97)', borderColor:'rgba(255,255,255,.08)', borderWidth:1,
-          titleFont:{family:'Plus Jakarta Sans',size:11}, bodyFont:{family:'Plus Jakarta Sans',size:11},
-          callbacks:{ label: c => ` ${c.dataset.label}: ${c.parsed.y.toLocaleString()}` }
-        }
-      },
-      scales:{
-        x:{ grid:{color:'rgba(255,255,255,.04)'}, ticks:{color:'#64748b',font:{family:'Plus Jakarta Sans',size:10}} },
-        y:{ grid:{color:'rgba(255,255,255,.04)'}, ticks:{color:'#64748b',font:{family:'Plus Jakarta Sans',size:10}} }
-      }
-    }
-  });
-}
-
-// ── PIE CHARTS ──
-function renderPies(data) {
-  mkDoughnut('issueChart','issue',data,['#6366f1','#ec4899','#f59e0b','#10b981','#06b6d4','#f43f5e']);
-  mkDoughnut('roadChart','road',data,['#10b981','#f43f5e','#fbbf24','#3b82f6','#a855f7']);
-}
-
-function mkDoughnut(id, key, data, colors) {
-  const counts={};
-  data.forEach(x=>counts[x[key]]=(counts[x[key]]||0)+1);
-  const total=Object.values(counts).reduce((a,b)=>a+b,0);
-  if(charts[id]) charts[id].destroy();
-  const el=document.getElementById(id); if(!el)return;
-  charts[id]=new Chart(el,{
-    type:'pie',
-    data:{ labels:Object.keys(counts), datasets:[{data:Object.values(counts),backgroundColor:colors,borderColor:'#13123a',borderWidth:2}]},
-    options:{
-      maintainAspectRatio:false,
-      plugins:{
-        legend:{position:'bottom',labels:{color:'#94a3b8',font:{family:'Plus Jakarta Sans',size:9},usePointStyle:true,pointStyle:'circle',padding:10}},
-        tooltip:{ backgroundColor:'rgba(22,15,58,.97)', borderColor:'rgba(255,255,255,.08)', borderWidth:1,
-          callbacks:{ label: c=>`  ${c.label}: ${c.raw} (${((c.raw/total)*100).toFixed(1)}%)` }}
-      }
-    }
-  });
-}
-
-// ── CHART BOTTOM MERCHANTS ──
-function renderChartBottomMerchants(data) {
-  const stats={};
-  data.forEach(x=>{ if(!stats[x.merchantName])stats[x.merchantName]={val:0,count:0}; stats[x.merchantName].val+=x.price; stats[x.merchantName].count++; });
-  const sorted=Object.entries(stats).sort((a,b)=>b[1].val-a[1].val).slice(0,6);
-  const colors=['#6366f1','#06b6d4','#a855f7','#ec4899','#f59e0b','#10b981'];
-  const el=document.getElementById('chartBottomMerchants'); if(!el)return;
-  el.innerHTML=sorted.map(([name,obj],i)=>`
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 12px;cursor:pointer;transition:all .2s;"
-         onmouseover="this.style.borderColor='${colors[i]}44'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-        <div style="width:6px;height:6px;border-radius:50%;background:${colors[i]};flex-shrink:0"></div>
-        <span style="font-size:.7rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px">${name}</span>
-      </div>
-      <div style="font-size:.75rem;font-weight:700;color:${colors[i]}">${fmtNum(obj.val)} EGP</div>
-      <div style="font-size:.62rem;color:var(--muted);margin-top:1px">${obj.count} returns</div>
-    </div>`).join('');
-}
-
-// ── TOP ASIN MINI ──
-function renderTopAsinMini(data) {
-  const stats={};
-  data.forEach(x=>{ if(!stats[x.asin])stats[x.asin]=0; stats[x.asin]+=x.price; });
-  const sorted=Object.entries(stats).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const max=sorted[0]?.[1]||1;
-  const colors=['#6366f1','#06b6d4','#a855f7','#ec4899','#f59e0b'];
-  const el=document.getElementById('topAsinMini'); if(!el)return;
-  el.innerHTML=sorted.map(([asin,val],i)=>`
-    <div class="rank-item">
-      <div class="rank-n">${String(i+1).padStart(2,'0')}</div>
-      <div class="rank-name" style="font-family:monospace;color:#818cf8">${asin}</div>
-      <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${(val/max*100).toFixed(0)}%;background:${colors[i]}"></div></div>
-      <div class="rank-val" style="color:${colors[i]}">${fmtNum(val)}</div>
-    </div>`).join('');
-}
-
-// ── SERIAL MINI ──
-function renderSerialMini(data) {
-  const counts={};
-  data.forEach(x=>counts[x.merchantName]=(counts[x.merchantName]||0)+1);
-  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const el=document.getElementById('serialMini'); if(!el)return;
-  el.innerHTML=sorted.map(([name,count])=>`
-    <div class="sr-item">
-      <span class="sr-name">${name}</span>
-      <span class="sr-badge">${count} returns</span>
-    </div>`).join('');
-}
-
-// ── TABLE (dashboard preview) ──
-function renderTable() {
-  const q = (document.getElementById('tableSearch')?.value || document.getElementById('topSearch')?.value || '').toLowerCase();
-  const body = document.getElementById('tableBody'); if(!body)return;
-  const rows = filteredData.slice().reverse().filter(x =>
-    x.orderId.toLowerCase().includes(q) ||
-    x.asin.toLowerCase().includes(q) ||
-    x.merchantName.toLowerCase().includes(q) ||
-    x.merchantId.toLowerCase().includes(q)
-  ).slice(0,25);
-  body.innerHTML=rows.map(x=>rowHTML(x)).join('');
-}
-
-function rowHTML(x){
-  return `<tr onclick="openPeek('${esc(x.orderId)}','${x.date}','${x.asin}','${esc(x.merchantName)}','${esc(x.merchantId)}',${x.price},'${esc(x.action)}','${esc(x.issue)}','${esc(x.road)}')">
-    <td class="td-mono">${x.date}</td>
-    <td style="font-size:.8rem;font-weight:500">${x.orderId}</td>
-    <td class="td-asin">${x.asin}</td>
-    <td class="td-merchant">${x.merchantName}<div class="td-mid">${x.merchantId}</div></td>
-    <td class="td-price">${x.price.toLocaleString()}</td>
-    <td style="text-align:center"><span class="td-badge">${x.action}</span></td>
-  </tr>`;
-}
-function esc(s){ return String(s).replace(/'/g,"\\'"); }
-
-// ── FULL TABLE (logs section) ──
-function renderFullTable() {
-  const q = (document.getElementById('fullSearch')?.value || document.getElementById('topSearch')?.value || '').toLowerCase();
-  const body = document.getElementById('fullTableBody'); if(!body)return;
-  const rows = filteredData.slice().reverse().filter(x =>
-    x.orderId.toLowerCase().includes(q) ||
-    x.asin.toLowerCase().includes(q) ||
-    x.merchantName.toLowerCase().includes(q) ||
-    x.merchantId.toLowerCase().includes(q) ||
-    x.issue.toLowerCase().includes(q)
-  );
-  body.innerHTML=rows.map(x=>`
-    <tr onclick="openPeek('${esc(x.orderId)}','${x.date}','${x.asin}','${esc(x.merchantName)}','${esc(x.merchantId)}',${x.price},'${esc(x.action)}','${esc(x.issue)}','${esc(x.road)}')">
-      <td class="td-mono">${x.date}</td>
-      <td style="font-size:.8rem;font-weight:500">${x.orderId}</td>
-      <td class="td-asin">${x.asin}</td>
-      <td class="td-merchant">${x.merchantName}</td>
-      <td style="font-size:.75rem;color:#fbbf24">${x.issue}</td>
-      <td style="font-size:.75rem;color:#818cf8">${x.road}</td>
-      <td class="td-price">${x.price.toLocaleString()}</td>
-      <td style="text-align:center"><span class="td-badge">${x.action}</span></td>
-    </tr>`).join('');
-}
-
-// ── FULL ASIN ──
-function renderFullAsin(data) {
-  const stats={};
-  data.forEach(x=>{ if(!stats[x.asin])stats[x.asin]={val:0,count:0}; stats[x.asin].val+=x.price; stats[x.asin].count++; });
-  const sorted=Object.entries(stats).sort((a,b)=>b[1].val-a[1].val).slice(0,20);
-  const max=sorted[0]?.[1]?.val||1;
-  const colors=['#6366f1','#06b6d4','#a855f7','#ec4899','#f59e0b','#10b981','#f43f5e','#3b82f6'];
-  const el=document.getElementById('fullAsinList'); if(!el)return;
-  el.innerHTML=sorted.map(([asin,obj],i)=>`
-    <div class="rank-item" style="padding:12px 0">
-      <div class="rank-n" style="font-size:.75rem">${i+1}</div>
-      <div style="width:130px;font-family:monospace;color:#818cf8;font-size:.82rem;font-weight:700;flex-shrink:0">${asin}</div>
-      <div class="rank-bar-bg" style="height:4px"><div class="rank-bar-fg" style="width:${(obj.val/max*100).toFixed(0)}%;background:${colors[i%colors.length]}"></div></div>
-      <div style="width:60px;text-align:right;font-size:.72rem;color:var(--muted2)">${obj.count} orders</div>
-      <div class="rank-val" style="color:${colors[i%colors.length]};width:90px;text-align:right">${obj.val.toLocaleString()} EGP</div>
-    </div>`).join('');
-}
-
-// ── FULL MERCHANTS ──
-function renderFullMerchants(data) {
-  const stats={};
-  data.forEach(x=>{ if(!stats[x.merchantName])stats[x.merchantName]={val:0,count:0,id:x.merchantId}; stats[x.merchantName].val+=x.price; stats[x.merchantName].count++; });
-  const sorted=Object.entries(stats).sort((a,b)=>b[1].val-a[1].val).slice(0,20);
-  const max=sorted[0]?.[1]?.val||1;
-  const colors=['#6366f1','#06b6d4','#a855f7','#ec4899','#f59e0b','#10b981'];
-  const el=document.getElementById('fullMerchantList'); if(!el)return;
-  el.innerHTML=sorted.map(([name,obj],i)=>`
-    <div class="rank-item" style="padding:12px 0">
-      <div class="rank-n" style="font-size:.75rem">${i+1}</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${name}</div>
-        <div style="font-size:.65rem;font-family:monospace;color:var(--muted)">${obj.id}</div>
-      </div>
-      <div class="rank-bar-bg" style="height:4px;flex:1;max-width:200px"><div class="rank-bar-fg" style="width:${(obj.val/max*100).toFixed(0)}%;background:${colors[i%colors.length]}"></div></div>
-      <div style="width:60px;text-align:right;font-size:.72rem;color:var(--muted2)">${obj.count} returns</div>
-      <div class="rank-val" style="color:${colors[i%colors.length]};width:100px;text-align:right">${obj.val.toLocaleString()} EGP</div>
-    </div>`).join('');
-}
-
-// ── ISSUES SECTION ──
-function renderIssuesSection(data) {
-  mkDoughnut('issueChart2','issue',data,['#6366f1','#ec4899','#f59e0b','#10b981','#06b6d4','#f43f5e']);
-  mkDoughnut('roadChart2','road',data,['#10b981','#f43f5e','#fbbf24','#3b82f6','#a855f7']);
-
-  // Issue counts list
-  const counts={};
-  data.forEach(x=>counts[x.issue]=(counts[x.issue]||0)+1);
-  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-  const el=document.getElementById('issueCounts'); if(el)
-  el.innerHTML=sorted.map(([issue,count])=>`
-    <div class="sr-item">
-      <span class="sr-name">${issue}</span>
-      <span class="sr-badge" style="color:#fbbf24;background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.25)">${count}</span>
-    </div>`).join('');
-
-  // Monthly orders bar chart
-  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const mCounts=Array(12).fill(0);
-  const mVals=Array(12).fill(0);
   data.forEach(x=>{
     const p=x.date.split('-');
-    if(parseInt(p[0])===2026){ const mi=parseInt(p[1])-1; if(mi>=0&&mi<12){mCounts[mi]++;mVals[mi]+=x.price;} }
+    if(x.date===today){dv+=x.price;dc++}
+    if(parseInt(p[0])===yr){yv+=x.price;yc++;if(parseInt(p[1])===mo){mv+=x.price;mc++}}
   });
+  set('dailyTotal',fmtNum(dv));set('monthlyTotal',fmtNum(mv));set('yearlyTotal',fmtNum(yv));
+  set('totalItems',data.length.toLocaleString());
+  set('dailySub',dc+' orders today');set('monthlySub',mc+' orders this month');set('yearlySub',yc+' orders this year');
+  set('miniOrders',data.length.toLocaleString());
+  set('miniMerchants',new Set(data.map(x=>x.merchantName)).size);
+  const max=Math.max(dv,mv,yv,1);
+  drawRing('ring1','rlbl1',pct(dv,max),'#fbbf6a');
+  drawRing('ring2','rlbl2',pct(mv,max),'#f59e42');
+  drawRing('ring3','rlbl3',pct(yv,max),'#fde68a');
+  drawRing('ring4','rlbl4',pct(data.length,Math.max(allData.length,1)),'#fb923c');
+}
+const pct=(a,b)=>Math.round(a/Math.max(b,1)*100);
+function fmtNum(n){
+  if(n>=1e9)return(n/1e9).toFixed(2)+'B';
+  if(n>=1e6)return(n/1e6).toFixed(2)+'M';
+  if(n>=1e3)return(n/1e3).toFixed(1)+'K';
+  return n.toLocaleString();
+}
+function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v}
 
-  if(charts.monthlyOrders) charts.monthlyOrders.destroy();
-  const mctx=document.getElementById('monthlyOrdersChart'); if(!mctx) return;
-  const mCtx=mctx.getContext('2d');
-  const barGrad=mCtx.createLinearGradient(0,0,0,220);
-  barGrad.addColorStop(0,'rgba(99,102,241,.9)');
-  barGrad.addColorStop(1,'rgba(99,102,241,.3)');
-  charts.monthlyOrders=new Chart(mCtx,{
-    type:'bar',
-    data:{
-      labels:months,
-      datasets:[{
-        label:'Orders',
-        data:mCounts,
-        backgroundColor:barGrad,
-        borderColor:'rgba(99,102,241,1)',
-        borderWidth:0,
-        borderRadius:6,
-        borderSkipped:false
-      }]
-    },
-    options:{
-      maintainAspectRatio:false,
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          backgroundColor:'rgba(22,15,58,.97)',borderColor:'rgba(255,255,255,.08)',borderWidth:1,
-          titleFont:{family:'Plus Jakarta Sans',size:11},bodyFont:{family:'Plus Jakarta Sans',size:11},
-          callbacks:{
-            label: c=>[` Orders: ${c.parsed.y}`,` Value: ${mVals[c.dataIndex].toLocaleString()} EGP`]
-          }
-        }
-      },
-      scales:{
-        x:{grid:{display:false},ticks:{color:'#64748b',font:{family:'Plus Jakarta Sans',size:10}}},
-        y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{family:'Plus Jakarta Sans',size:10}}}
-      }
+function drawRing(id,lblId,p,color){
+  const c=document.getElementById(id);if(!c)return;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,52,52);
+  ctx.beginPath();ctx.arc(26,26,20,-Math.PI/2,Math.PI*1.5);ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=4.5;ctx.lineCap='round';ctx.stroke();
+  ctx.beginPath();ctx.arc(26,26,20,-Math.PI/2,-Math.PI/2+p/100*Math.PI*2);ctx.strokeStyle=color;ctx.stroke();
+  const l=document.getElementById(lblId);if(l)l.textContent=p+'%';
+}
+
+// ── GLASS BAR CHART ──
+function renderTimeChart(data){
+  const labels=currentView==='monthly'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Q1','Q2','Q3','Q4'];
+  const vals=Array(labels.length).fill(0),cnts=Array(labels.length).fill(0);
+  data.forEach(x=>{
+    const p=x.date.split('-');
+    if(parseInt(p[0])===2026){
+      const mi=parseInt(p[1])-1,idx=currentView==='monthly'?mi:Math.floor(mi/3);
+      if(idx>=0&&idx<vals.length){vals[idx]+=x.price;cnts[idx]++}
     }
   });
-
-  // Monthly breakdown list
-  const listEl=document.getElementById('monthlyOrdersList'); if(!listEl) return;
-  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const colors=['#6366f1','#06b6d4','#a855f7','#ec4899','#f59e0b','#10b981','#f43f5e','#3b82f6','#84cc16','#f97316','#e879f9','#2dd4bf'];
-  const maxC=Math.max(...mCounts,1);
-  listEl.innerHTML=monthNames.map((name,i)=>{
-    if(mCounts[i]===0) return '';
-    return `
-    <div class="rank-item" style="padding:10px 0">
-      <div class="rank-n" style="width:30px;font-size:.7rem;color:var(--muted)">${name.slice(0,3)}</div>
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span style="font-size:.75rem;font-weight:600;color:var(--text)">${mCounts[i]} orders</span>
-          <span style="font-size:.68rem;color:${colors[i]};font-weight:700">${mVals[i].toLocaleString()} EGP</span>
-        </div>
-        <div class="rank-bar-bg" style="height:4px">
-          <div class="rank-bar-fg" style="width:${(mCounts[i]/maxC*100).toFixed(0)}%;background:${colors[i]}"></div>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
+  const mx=vals.indexOf(Math.max(...vals));
+  if(charts.time)charts.time.destroy();
+  const ctx=document.getElementById('timeChart').getContext('2d');
+  const glass=ctx.createLinearGradient(0,0,0,240);glass.addColorStop(0,'rgba(255,255,255,.55)');glass.addColorStop(1,'rgba(255,255,255,.07)');
+  const amber=ctx.createLinearGradient(0,0,0,240);amber.addColorStop(0,'#fbbf6a');amber.addColorStop(1,'rgba(217,138,61,.55)');
+  charts.time=new Chart(ctx,{type:'bar',
+    data:{labels,datasets:[{label:'Value EGP',data:vals,backgroundColor:vals.map((v,i)=>i===mx&&v>0?amber:glass),borderRadius:40,borderSkipped:false,barPercentage:.3,categoryPercentage:1}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TIP,callbacks:{label:c=>[` Value: ${c.parsed.y.toLocaleString()} EGP`,` Orders: ${cnts[c.dataIndex]}`]}}},
+      scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#8b8178',font:FONT}},y:{grid:{color:'rgba(255,255,255,.05)'},border:{display:false},ticks:{color:'#8b8178',font:FONT}}}}});
 }
 
-// ── FULL SERIAL ──
-function renderFullSerial(data) {
-  const counts={};
-  data.forEach(x=>counts[x.merchantName]=(counts[x.merchantName]||0)+1);
-  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-  const el=document.getElementById('fullSerialList'); if(!el)return;
-  el.innerHTML=sorted.map(([name,count])=>`
-    <div class="sr-item" style="padding:12px 14px">
-      <span class="sr-name">${name}</span>
-      <span class="sr-badge">${count} returns</span>
-    </div>`).join('');
+// ── DOUGHNUT WITH CENTER TOTAL ──
+function renderPies(data){mkDoughnut('issueChart','issue',data);mkDoughnut('roadChart','road',data)}
+function mkDoughnut(id,key,data){
+  const counts={};data.forEach(x=>counts[x[key]]=(counts[x[key]]||0)+1);
+  const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  if(charts[id])charts[id].destroy();
+  const el=document.getElementById(id);if(!el)return;
+  const center={id:'center',afterDraw(ch){
+    const a=ch.chartArea,c=ch.ctx,x=(a.left+a.right)/2,y=(a.top+a.bottom)/2;
+    c.save();c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle='#fff';c.font='700 20px Plus Jakarta Sans';c.fillText(total.toLocaleString(),x,y-5);
+    c.fillStyle='#8b8178';c.font='500 9px Plus Jakarta Sans';c.fillText('Total',x,y+13);c.restore();}};
+  charts[id]=new Chart(el,{type:'doughnut',
+    data:{labels:Object.keys(counts),datasets:[{data:Object.values(counts),backgroundColor:PAL,borderColor:'rgba(30,23,18,.6)',borderWidth:3,hoverOffset:6}]},
+    options:{maintainAspectRatio:false,cutout:'72%',plugins:{
+      legend:{position:'bottom',labels:{color:'#c2b8ad',font:{family:'Plus Jakarta Sans',size:9},usePointStyle:true,pointStyle:'circle',padding:10}},
+      tooltip:{...TIP,callbacks:{label:c=>`  ${c.label}: ${c.raw} (${(c.raw/total*100).toFixed(1)}%)`}}}},
+    plugins:[center]});
 }
 
-// ── SECTION NAVIGATION ──
-function showSection(s) {
-  currentSection = s;
-  ['dashboard','asin','merchants','issues','serial','logs'].forEach(id => {
-    const el=document.getElementById('sec-'+id);
-    if(el) el.style.display = id===s ? 'block' : 'none';
-  });
-  // Mark active nav item
-  document.querySelectorAll('.nitem').forEach(el => el.classList.remove('active'));
-  const map={dashboard:0,asin:1,merchants:2,logs:3,issues:4,serial:5};
-  const idx = map[s];
-  if(idx!==undefined) document.querySelectorAll('.nitem')[idx]?.classList.add('active');
-
-  // Render section-specific content
-  if(s==='asin') renderFullAsin(filteredData);
-  if(s==='merchants') renderFullMerchants(filteredData);
-  if(s==='issues') renderIssuesSection(filteredData);
-  if(s==='serial') renderFullSerial(filteredData);
-  if(s==='logs') renderFullTable();
+function renderChartBottomMerchants(data){
+  const st={};data.forEach(x=>{(st[x.merchantName]=st[x.merchantName]||{val:0,count:0});st[x.merchantName].val+=x.price;st[x.merchantName].count++});
+  const sorted=Object.entries(st).sort((a,b)=>b[1].val-a[1].val).slice(0,6);
+  const el=document.getElementById('chartBottomMerchants');if(!el)return;
+  el.innerHTML=sorted.map(([n,o],i)=>`<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:${PAL[i]}"></div>
+    <span style="font-size:.7rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px">${n}</span></div>
+    <div style="font-size:.75rem;font-weight:700;color:${PAL[i]}">${fmtNum(o.val)} EGP</div>
+    <div style="font-size:.62rem;color:var(--muted);margin-top:1px">${o.count} returns</div></div>`).join('');
 }
 
-// ── VIEW SWITCH ──
-function switchView(v) {
+function renderTopAsinMini(data){
+  const st={};data.forEach(x=>st[x.asin]=(st[x.asin]||0)+x.price);
+  const sorted=Object.entries(st).sort((a,b)=>b[1]-a[1]).slice(0,5),max=sorted[0]?.[1]||1;
+  const el=document.getElementById('topAsinMini');if(!el)return;
+  el.innerHTML=sorted.map(([a,v],i)=>`<div class="rank-item"><div class="rank-n">${String(i+1).padStart(2,'0')}</div>
+    <div class="rank-name" style="font-family:monospace;color:var(--amber)">${a}</div>
+    <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${(v/max*100).toFixed(0)}%"></div></div>
+    <div class="rank-val">${fmtNum(v)}</div></div>`).join('');
+}
+
+function renderSerialMini(data){
+  const c={};data.forEach(x=>c[x.merchantName]=(c[x.merchantName]||0)+1);
+  const el=document.getElementById('serialMini');if(!el)return;
+  el.innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,k])=>`<div class="sr-item"><span class="sr-name">${n}</span><span class="sr-badge">${k} returns</span></div>`).join('');
+}
+
+function esc(s){return String(s).replace(/'/g,"\\'")}
+function peekAttr(x){return `onclick="openPeek('${esc(x.orderId)}','${x.date}','${x.asin}','${esc(x.merchantName)}','${esc(x.merchantId)}',${x.price},'${esc(x.action)}','${esc(x.issue)}','${esc(x.road)}')"`}
+function renderTable(){
+  const q=(document.getElementById('tableSearch')?.value||document.getElementById('topSearch')?.value||'').toLowerCase();
+  const body=document.getElementById('tableBody');if(!body)return;
+  body.innerHTML=filteredData.slice().reverse().filter(x=>[x.orderId,x.asin,x.merchantName,x.merchantId].some(v=>v.toLowerCase().includes(q))).slice(0,25).map(x=>`<tr ${peekAttr(x)}>
+    <td class="td-mono">${x.date}</td><td style="font-weight:500">${x.orderId}</td><td class="td-asin">${x.asin}</td>
+    <td>${x.merchantName}<div class="td-mid">${x.merchantId}</div></td><td class="td-price">${x.price.toLocaleString()}</td>
+    <td style="text-align:center"><span class="td-badge">${x.action}</span></td></tr>`).join('');
+}
+function renderFullTable(){
+  const q=(document.getElementById('fullSearch')?.value||document.getElementById('topSearch')?.value||'').toLowerCase();
+  const body=document.getElementById('fullTableBody');if(!body)return;
+  body.innerHTML=filteredData.slice().reverse().filter(x=>[x.orderId,x.asin,x.merchantName,x.merchantId,x.issue].some(v=>v.toLowerCase().includes(q))).map(x=>`<tr ${peekAttr(x)}>
+    <td class="td-mono">${x.date}</td><td style="font-weight:500">${x.orderId}</td><td class="td-asin">${x.asin}</td><td>${x.merchantName}</td>
+    <td style="font-size:.75rem;color:#fcd34d">${x.issue}</td><td style="font-size:.75rem;color:var(--amber)">${x.road}</td>
+    <td class="td-price">${x.price.toLocaleString()}</td><td style="text-align:center"><span class="td-badge">${x.action}</span></td></tr>`).join('');
+}
+
+function renderFullAsin(data){
+  const st={};data.forEach(x=>{(st[x.asin]=st[x.asin]||{val:0,count:0});st[x.asin].val+=x.price;st[x.asin].count++});
+  const sorted=Object.entries(st).sort((a,b)=>b[1].val-a[1].val).slice(0,20),max=sorted[0]?.[1]?.val||1;
+  const el=document.getElementById('fullAsinList');if(!el)return;
+  el.innerHTML=sorted.map(([a,o],i)=>`<div class="rank-item" style="padding:12px 0"><div class="rank-n" style="font-size:.75rem">${i+1}</div>
+    <div style="width:130px;font-family:monospace;color:var(--amber);font-size:.82rem;font-weight:700;flex-shrink:0">${a}</div>
+    <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${(o.val/max*100).toFixed(0)}%"></div></div>
+    <div style="width:70px;text-align:right;font-size:.72rem;color:var(--muted2)">${o.count} orders</div>
+    <div class="rank-val" style="width:100px;text-align:right">${o.val.toLocaleString()} EGP</div></div>`).join('');
+}
+function renderFullMerchants(data){
+  const st={};data.forEach(x=>{(st[x.merchantName]=st[x.merchantName]||{val:0,count:0,id:x.merchantId});st[x.merchantName].val+=x.price;st[x.merchantName].count++});
+  const sorted=Object.entries(st).sort((a,b)=>b[1].val-a[1].val).slice(0,20),max=sorted[0]?.[1]?.val||1;
+  const el=document.getElementById('fullMerchantList');if(!el)return;
+  el.innerHTML=sorted.map(([n,o],i)=>`<div class="rank-item" style="padding:12px 0"><div class="rank-n" style="font-size:.75rem">${i+1}</div>
+    <div style="flex:1;min-width:0"><div style="font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</div><div style="font-size:.65rem;font-family:monospace;color:var(--muted)">${o.id}</div></div>
+    <div class="rank-bar-bg" style="flex:1;max-width:200px"><div class="rank-bar-fg" style="width:${(o.val/max*100).toFixed(0)}%"></div></div>
+    <div style="width:70px;text-align:right;font-size:.72rem;color:var(--muted2)">${o.count} returns</div>
+    <div class="rank-val" style="width:110px;text-align:right">${o.val.toLocaleString()} EGP</div></div>`).join('');
+}
+
+function renderIssuesSection(data){
+  mkDoughnut('issueChart2','issue',data);mkDoughnut('roadChart2','road',data);
+  const c={};data.forEach(x=>c[x.issue]=(c[x.issue]||0)+1);
+  const ic=document.getElementById('issueCounts');
+  if(ic)ic.innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([i,k])=>`<div class="sr-item"><span class="sr-name">${i}</span><span class="sr-badge y">${k}</span></div>`).join('');
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const mC=Array(12).fill(0),mV=Array(12).fill(0);
+  data.forEach(x=>{const p=x.date.split('-');if(parseInt(p[0])===2026){const m=parseInt(p[1])-1;if(m>=0&&m<12){mC[m]++;mV[m]+=x.price}}});
+  if(charts.monthlyOrders)charts.monthlyOrders.destroy();
+  const cv=document.getElementById('monthlyOrdersChart');if(!cv)return;
+  const ctx=cv.getContext('2d'),mx=mC.indexOf(Math.max(...mC));
+  const g=ctx.createLinearGradient(0,0,0,220);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,.07)');
+  const a=ctx.createLinearGradient(0,0,0,220);a.addColorStop(0,'#fbbf6a');a.addColorStop(1,'rgba(217,138,61,.55)');
+  charts.monthlyOrders=new Chart(ctx,{type:'bar',
+    data:{labels:months,datasets:[{label:'Orders',data:mC,backgroundColor:mC.map((v,i)=>i===mx&&v>0?a:g),borderRadius:40,borderSkipped:false,barPercentage:.3,categoryPercentage:1}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TIP,callbacks:{label:c=>[` Orders: ${c.parsed.y}`,` Value: ${mV[c.dataIndex].toLocaleString()} EGP`]}}},
+      scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#8b8178',font:FONT}},y:{grid:{color:'rgba(255,255,255,.05)'},border:{display:false},ticks:{color:'#8b8178',font:FONT}}}}});
+  const le=document.getElementById('monthlyOrdersList');if(!le)return;
+  const maxC=Math.max(...mC,1);
+  le.innerHTML=months.map((n,i)=>mC[i]===0?'':`<div class="rank-item" style="padding:10px 0"><div class="rank-n" style="width:30px;font-size:.7rem">${n}</div>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:.75rem;font-weight:600">${mC[i]} orders</span><span style="font-size:.68rem;color:var(--amber);font-weight:700">${mV[i].toLocaleString()} EGP</span></div>
+    <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${(mC[i]/maxC*100).toFixed(0)}%"></div></div></div></div>`).join('');
+}
+
+function renderFullSerial(data){
+  const c={};data.forEach(x=>c[x.merchantName]=(c[x.merchantName]||0)+1);
+  const el=document.getElementById('fullSerialList');if(!el)return;
+  el.innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`<div class="sr-item" style="padding:12px 14px"><span class="sr-name">${n}</span><span class="sr-badge">${k} returns</span></div>`).join('');
+}
+
+function showSection(s){
+  currentSection=s;
+  ['dashboard','asin','merchants','issues','serial','logs'].forEach(id=>{const el=document.getElementById('sec-'+id);if(el)el.style.display=id===s?'block':'none'});
+  document.querySelectorAll('.nitem').forEach(el=>el.classList.remove('active'));
+  const idx={dashboard:0,asin:1,merchants:2,logs:3,issues:4,serial:5}[s];
+  if(idx!==undefined)document.querySelectorAll('.nitem')[idx]?.classList.add('active');
+  if(s==='asin')renderFullAsin(filteredData);
+  if(s==='merchants')renderFullMerchants(filteredData);
+  if(s==='issues')renderIssuesSection(filteredData);
+  if(s==='serial')renderFullSerial(filteredData);
+  if(s==='logs')renderFullTable();
+}
+function switchView(v){
   currentView=v;
   document.getElementById('btn-monthly').className='tab'+(v==='monthly'?' active':'');
   document.getElementById('btn-quarterly').className='tab'+(v==='quarterly'?' active':'');
   renderTimeChart(filteredData);
 }
 
-// ── SIDE PEEK ──
 function openPeek(orderId,date,asin,merchant,mid,price,action,issue,road){
-  document.getElementById('pk-order').textContent=orderId;
-  document.getElementById('pk-asin').textContent=asin;
-  document.getElementById('pk-price').textContent=price.toLocaleString()+' EGP';
-  document.getElementById('pk-issue').textContent=issue;
-  document.getElementById('pk-road').textContent=road;
-  document.getElementById('pk-merchant').textContent=merchant;
-  document.getElementById('pk-mid').textContent=mid;
-  document.getElementById('pk-action').textContent=action;
-  document.getElementById('pk-date').textContent=date;
+  set('pk-order',orderId);set('pk-asin',asin);set('pk-price',price.toLocaleString()+' EGP');set('pk-issue',issue);
+  set('pk-road',road);set('pk-merchant',merchant);set('pk-mid',mid);set('pk-action',action);set('pk-date',date);
   document.getElementById('peek').classList.add('open');
 }
-function closePeek(){ document.getElementById('peek').classList.remove('open'); }
+function closePeek(){document.getElementById('peek').classList.remove('open')}
 
-// ── SEARCH SYNC ──
-document.addEventListener('input', e => {
-  if(e.target.id==='topSearch'){
-    const q = e.target.value;
-    const tbl=document.getElementById('tableSearch');
-    const ftbl=document.getElementById('fullSearch');
-    if(tbl) tbl.value=q;
-    if(ftbl) ftbl.value=q;
-    renderTable();
-    if(currentSection==='logs') renderFullTable();
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='topSearch'){
+    ['tableSearch','fullSearch'].forEach(i=>{const el=document.getElementById(i);if(el)el.value=e.target.value});
   }
-  if(e.target.id==='tableSearch' || e.target.id==='fullSearch'){
-    renderTable();
-    renderFullTable();
-  }
+  if(['topSearch','tableSearch','fullSearch'].includes(id)){renderTable();renderFullTable()}
 });
 
-// ── EXPORT ──
 function exportCSV(){
   let csv="Date,Order ID,ASIN,Price (EGP),Merchant ID,Merchant Name,Issue,Road,Action\n";
-  filteredData.forEach(e=>csv+=`${e.date},${e.orderId},${e.asin},${e.price},${e.merchantId},${e.merchantName},${e.issue},${e.road},${e.action}\n`);
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.download='returns_master_pro.csv'; a.click();
+  filteredData.forEach(e=>csv+=`${e.date},${e.orderId},${e.asin},${e.price},${e.merchantId},"${e.merchantName}","${e.issue}","${e.road}",${e.action}\n`);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='returns_master_pro.csv';a.click();
 }
 
-// ══════════════════════════════════════
 // ── SMART ALERTS ──
-// ══════════════════════════════════════
-let alertsOpen = false;
-
-// ── Thresholds (user can edit from panel) ──
-let thresholds = {
-  merchantReturns: 5,      // تاجر تجاوز X return في الشهر
-  asinValue: 5000,         // ASIN قيمته تجاوزت X جنيه
-  monthlySpike: 30         // زيادة % مقارنة بالشهر اللي فات
-};
-
-function toggleAlerts(){
-  alertsOpen = !alertsOpen;
-  document.getElementById('alertsPanel').classList.toggle('open', alertsOpen);
-  if(alertsOpen) buildAlerts();
-}
+let alertsOpen=false;
+let thresholds={merchantReturns:5,asinValue:5000,monthlySpike:30};
+function toggleAlerts(){alertsOpen=!alertsOpen;document.getElementById('alertsPanel').classList.toggle('open',alertsOpen);if(alertsOpen)buildAlerts()}
 
 function buildAlerts(){
-  const data = allData; // دايماً من كل الداتا مش المفلترة
-  const now = new Date();
-  const thisYear = now.getFullYear();
-  const thisMonth = now.getMonth() + 1;
-  const lastMonth = thisMonth === 1 ? 12 : thisMonth - 1;
-  const lastMonthYear = thisMonth === 1 ? thisYear - 1 : thisYear;
-
-  const alerts = [];
-
-  // ── 1. تاجر تجاوز الحد في الشهر الحالي ──
-  const mThisMonth = {};
-  data.forEach(x => {
-    const p = x.date.split('-');
-    if (parseInt(p[0]) === thisYear && parseInt(p[1]) === thisMonth)
-      mThisMonth[x.merchantName] = (mThisMonth[x.merchantName]||0) + 1;
-  });
-  Object.entries(mThisMonth)
-    .filter(([,c]) => c >= thresholds.merchantReturns)
-    .sort((a,b) => b[1]-a[1])
-    .forEach(([name, count]) => {
-      alerts.push({
-        level:'danger', ico:'🚨',
-        title:`تاجر تجاوز الحد: ${name}`,
-        sub:`${count} returns هذا الشهر — الحد المضبوط: ${thresholds.merchantReturns}`,
-        tag:'HIGH',
-        color:'rgba(244,63,94,.12)', border:'rgba(244,63,94,.3)', icoColor:'rgba(244,63,94,.2)'
-      });
-    });
-
-  // ── 2. ASIN قيمته تجاوزت الحد ──
-  const aStats = {};
-  data.forEach(x => { if(!aStats[x.asin]) aStats[x.asin]={val:0,count:0}; aStats[x.asin].val+=x.price; aStats[x.asin].count++; });
-  Object.entries(aStats)
-    .filter(([,o]) => o.val >= thresholds.asinValue)
-    .sort((a,b) => b[1].val - a[1].val)
-    .slice(0, 3)
-    .forEach(([asin, obj]) => {
-      alerts.push({
-        level:'warning', ico:'📦',
-        title:`ASIN عالي القيمة: ${asin}`,
-        sub:`إجمالي ${obj.val.toLocaleString()} EGP — ${obj.count} orders — الحد: ${thresholds.asinValue.toLocaleString()} EGP`,
-        tag:'WARN',
-        color:'rgba(251,191,36,.1)', border:'rgba(251,191,36,.25)', icoColor:'rgba(251,191,36,.15)'
-      });
-    });
-
-  // ── 3. زيادة مفاجئة مقارنة بالشهر اللي فات ──
-  let thisMonthCount = 0, lastMonthCount = 0;
-  data.forEach(x => {
-    const p = x.date.split('-');
-    const y = parseInt(p[0]), m = parseInt(p[1]);
-    if (y === thisYear && m === thisMonth) thisMonthCount++;
-    if (y === lastMonthYear && m === lastMonth) lastMonthCount++;
-  });
-  if (lastMonthCount > 0) {
-    const changePct = Math.round(((thisMonthCount - lastMonthCount) / lastMonthCount) * 100);
-    if (changePct >= thresholds.monthlySpike) {
-      alerts.push({
-        level:'danger', ico:'📈',
-        title:`ارتفاع مفاجئ في المرتجعات`,
-        sub:`هذا الشهر: ${thisMonthCount} — الشهر اللي فات: ${lastMonthCount} — زيادة: +${changePct}% (الحد: ${thresholds.monthlySpike}%)`,
-        tag:'SPIKE',
-        color:'rgba(244,63,94,.12)', border:'rgba(244,63,94,.3)', icoColor:'rgba(244,63,94,.2)'
-      });
-    } else if (changePct <= -thresholds.monthlySpike) {
-      alerts.push({
-        level:'success', ico:'📉',
-        title:`انخفاض ممتاز في المرتجعات`,
-        sub:`هذا الشهر: ${thisMonthCount} — الشهر اللي فات: ${lastMonthCount} — انخفاض: ${changePct}%`,
-        tag:'GOOD',
-        color:'rgba(16,185,129,.08)', border:'rgba(16,185,129,.25)', icoColor:'rgba(16,185,129,.15)'
-      });
-    }
+  const data=allData,now=new Date(),Y=now.getFullYear(),M=now.getMonth()+1;
+  const LM=M===1?12:M-1,LY=M===1?Y-1:Y,alerts=[];
+  const inM=x=>{const p=x.date.split('-');return parseInt(p[0])===Y&&parseInt(p[1])===M};
+  const mT={};data.filter(inM).forEach(x=>mT[x.merchantName]=(mT[x.merchantName]||0)+1);
+  Object.entries(mT).filter(([,c])=>c>=thresholds.merchantReturns).sort((a,b)=>b[1]-a[1]).forEach(([n,c])=>alerts.push({ico:'🚨',title:`تاجر تجاوز الحد: ${n}`,sub:`${c} returns هذا الشهر — الحد: ${thresholds.merchantReturns}`,tag:'HIGH',bg:'rgba(244,63,94,.12)',bd:'rgba(244,63,94,.3)',tc:'#fb7185',danger:true}));
+  const aS={};data.forEach(x=>{(aS[x.asin]=aS[x.asin]||{val:0,count:0});aS[x.asin].val+=x.price;aS[x.asin].count++});
+  Object.entries(aS).filter(([,o])=>o.val>=thresholds.asinValue).sort((a,b)=>b[1].val-a[1].val).slice(0,3).forEach(([a,o])=>alerts.push({ico:'📦',title:`ASIN عالي القيمة: ${a}`,sub:`إجمالي ${o.val.toLocaleString()} EGP — ${o.count} orders — الحد: ${thresholds.asinValue.toLocaleString()}`,tag:'WARN',bg:'rgba(245,158,66,.1)',bd:'rgba(245,158,66,.3)',tc:'#fbbf6a',danger:true}));
+  let tc=0,lc=0;
+  data.forEach(x=>{const p=x.date.split('-'),y=parseInt(p[0]),m=parseInt(p[1]);if(y===Y&&m===M)tc++;if(y===LY&&m===LM)lc++});
+  if(lc>0){
+    const ch=Math.round((tc-lc)/lc*100);
+    if(ch>=thresholds.monthlySpike)alerts.push({ico:'📈',title:'ارتفاع مفاجئ في المرتجعات',sub:`هذا الشهر: ${tc} — الشهر اللي فات: ${lc} — +${ch}% (الحد: ${thresholds.monthlySpike}%)`,tag:'SPIKE',bg:'rgba(244,63,94,.12)',bd:'rgba(244,63,94,.3)',tc:'#fb7185',danger:true});
+    else if(ch<=-thresholds.monthlySpike)alerts.push({ico:'📉',title:'انخفاض ممتاز في المرتجعات',sub:`هذا الشهر: ${tc} — الشهر اللي فات: ${lc} — ${ch}%`,tag:'GOOD',bg:'rgba(16,185,129,.1)',bd:'rgba(16,185,129,.25)',tc:'#34d399'});
   }
-
-  // ── 4. ملخص إجمالي الشهر الحالي ──
-  let thisMonthVal = 0;
-  data.forEach(x => {
-    const p = x.date.split('-');
-    if (parseInt(p[0]) === thisYear && parseInt(p[1]) === thisMonth) thisMonthVal += x.price;
-  });
-  if (thisMonthVal > 0) {
-    alerts.push({
-      level:'info', ico:'💰',
-      title:`إجمالي الشهر الحالي`,
-      sub:`${thisMonthVal.toLocaleString()} EGP من ${thisMonthCount} return في ${now.toLocaleString('ar-EG',{month:'long'})}`,
-      tag:'INFO',
-      color:'rgba(6,182,212,.08)', border:'rgba(6,182,212,.2)', icoColor:'rgba(6,182,212,.15)'
-    });
-  }
-
-  // ── Update badge ──
-  const dangerCount = alerts.filter(a => a.level==='danger' || a.level==='warning').length;
-  const badge = document.getElementById('alertBadge');
-  const cnt   = document.getElementById('alertCount');
-  if (badge) { badge.style.display = dangerCount>0 ? 'flex' : 'none'; badge.textContent = dangerCount; }
-  if (cnt)   cnt.textContent = alerts.length;
-
-  // ── Render ──
-  const body = document.getElementById('alertsBody');
-  if (!body) return;
-
-  // Settings row
-  const settingsHTML = `
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;">
-      <div style="font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">⚙️ ضبط الحدود</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
-        <div>
-          <div style="font-size:.6rem;color:var(--muted);margin-bottom:3px">Returns/شهر</div>
-          <input type="number" value="${thresholds.merchantReturns}" onchange="thresholds.merchantReturns=+this.value;buildAlerts()"
-            style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-size:.72rem;outline:none;text-align:center">
-        </div>
-        <div>
-          <div style="font-size:.6rem;color:var(--muted);margin-bottom:3px">ASIN EGP</div>
-          <input type="number" value="${thresholds.asinValue}" onchange="thresholds.asinValue=+this.value;buildAlerts()"
-            style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-size:.72rem;outline:none;text-align:center">
-        </div>
-        <div>
-          <div style="font-size:.6rem;color:var(--muted);margin-bottom:3px">Spike %</div>
-          <input type="number" value="${thresholds.monthlySpike}" onchange="thresholds.monthlySpike=+this.value;buildAlerts()"
-            style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-size:.72rem;outline:none;text-align:center">
-        </div>
-      </div>
-    </div>`;
-
-  if (!alerts.length) {
-    body.innerHTML = settingsHTML + '<div class="alert-empty">✅ كل حاجة تمام — مفيش تنبيهات</div>';
-    return;
-  }
-
-  const tagColors = { HIGH:'#f43f5e', WARN:'#fbbf24', SPIKE:'#f43f5e', GOOD:'#10b981', INFO:'#06b6d4' };
-
-  body.innerHTML = settingsHTML + alerts.map(a => `
-    <div class="alert-item" style="background:${a.color};border-color:${a.border}">
-      <div class="alert-ico" style="background:${a.icoColor}">${a.ico}</div>
-      <div class="alert-text">
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
-          <span class="alert-title" style="flex:1">${a.title}</span>
-          <span style="font-size:.55rem;font-weight:800;color:${tagColors[a.tag]};background:${a.icoColor};padding:2px 6px;border-radius:4px">${a.tag}</span>
-        </div>
-        <div class="alert-sub">${a.sub}</div>
-      </div>
-    </div>`).join('');
+  const tv=data.filter(inM).reduce((s,x)=>s+x.price,0);
+  if(tv>0)alerts.push({ico:'💰',title:'إجمالي الشهر الحالي',sub:`${tv.toLocaleString()} EGP من ${tc} return في ${now.toLocaleString('ar-EG',{month:'long'})}`,tag:'INFO',bg:'rgba(255,255,255,.06)',bd:'rgba(255,255,255,.12)',tc:'#c2b8ad'});
+  const dc=alerts.filter(a=>a.danger).length,badge=document.getElementById('alertBadge');
+  if(badge){badge.style.display=dc>0?'flex':'none';badge.textContent=dc}
+  set('alertCount',alerts.length);
+  const body=document.getElementById('alertsBody');if(!body)return;
+  const inp=(k,l)=>`<div><div style="font-size:.6rem;color:var(--muted);margin-bottom:3px">${l}</div><input type="number" value="${thresholds[k]}" onchange="thresholds.${k}=+this.value;buildAlerts()" style="width:100%;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:5px 8px;color:var(--text);font-size:.72rem;outline:none;text-align:center"></div>`;
+  const settings=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px"><div style="font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">⚙️ ضبط الحدود</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${inp('merchantReturns','Returns/شهر')}${inp('asinValue','ASIN EGP')}${inp('monthlySpike','Spike %')}</div></div>`;
+  body.innerHTML=settings+(alerts.length?alerts.map(a=>`<div class="alert-item" style="background:${a.bg};border-color:${a.bd}"><div class="alert-ico" style="background:${a.bd}">${a.ico}</div><div class="alert-text"><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="alert-title" style="flex:1">${a.title}</span><span style="font-size:.55rem;font-weight:800;color:${a.tc};background:${a.bd};padding:2px 7px;border-radius:20px">${a.tag}</span></div><div class="alert-sub">${a.sub}</div></div></div>`).join(''):'<div class="alert-empty">✅ كل حاجة تمام — مفيش تنبيهات</div>');
 }
-
-// ── Badge on load ──
 function buildAlertBadge(){
-  const now = new Date();
-  const thisYear = now.getFullYear(), thisMonth = now.getMonth()+1;
-  const mC = {};
-  allData.forEach(x => {
-    const p = x.date.split('-');
-    if(parseInt(p[0])===thisYear && parseInt(p[1])===thisMonth)
-      mC[x.merchantName]=(mC[x.merchantName]||0)+1;
-  });
-  const dangerCount = Object.values(mC).filter(v=>v>=thresholds.merchantReturns).length;
-  const badge = document.getElementById('alertBadge');
-  if(badge && dangerCount>0){ badge.style.display='flex'; badge.textContent=dangerCount; }
+  const now=new Date(),Y=now.getFullYear(),M=now.getMonth()+1,mC={};
+  allData.forEach(x=>{const p=x.date.split('-');if(parseInt(p[0])===Y&&parseInt(p[1])===M)mC[x.merchantName]=(mC[x.merchantName]||0)+1});
+  const n=Object.values(mC).filter(v=>v>=thresholds.merchantReturns).length,b=document.getElementById('alertBadge');
+  if(b&&n>0){b.style.display='flex';b.textContent=n}
 }
 
-// ══════════════════════════════════════
 // ── AI CHAT ──
-// ══════════════════════════════════════
-let chatOpen=false;
-let apiKey='AIzaSyDo2EJgmj9G0XLz1qCBchll-Mk_crUdb00';
-let chatHistory=[];
-
+let chatOpen=false,chatHistory=[],apiKey='';
+try{apiKey=localStorage.getItem('gemini_key')||''}catch(e){}
 function toggleChat(){
   chatOpen=!chatOpen;
   document.getElementById('chatPanel').classList.toggle('open',chatOpen);
+  document.getElementById('chatKeyBar').style.display=apiKey?'none':'flex';
 }
-
 function saveApiKey(){
-  const inp=document.getElementById('apiKeyInput');
-  const val=(inp.value||'').trim();
-  if(!val){ inp.style.borderColor='#f43f5e'; setTimeout(()=>inp.style.borderColor='',1500); return; }
-  apiKey=val;
+  const inp=document.getElementById('apiKeyInput'),v=(inp.value||'').trim();
+  if(!v){inp.style.borderColor='#f43f5e';setTimeout(()=>inp.style.borderColor='',1500);return}
+  apiKey=v;try{localStorage.setItem('gemini_key',v)}catch(e){}
   document.getElementById('chatKeyBar').style.display='none';
-  addBubble('ai','✅ API Key تم حفظها! دلوقتي تقدر تسأل عن بياناتك.');
+  addBubble('ai','✅ تم حفظ الـ API Key. اسأل عن بياناتك.');
 }
-
-function addBubble(role, text){
-  const msgs=document.getElementById('chatMsgs');
-  const div=document.createElement('div');
-  div.className='chat-bubble '+role;
-  div.textContent=text;
-  msgs.appendChild(div);
-  msgs.scrollTop=msgs.scrollHeight;
-  return div;
+function addBubble(role,text){
+  const m=document.getElementById('chatMsgs'),d=document.createElement('div');
+  d.className='chat-bubble '+role;d.textContent=text;m.appendChild(d);m.scrollTop=m.scrollHeight;return d;
 }
-
 function getDataContext(){
-  const data=filteredData.length?filteredData:allData;
-  const total=data.reduce((s,x)=>s+x.price,0);
-  const mC={},aC={},iC={};
-  data.forEach(x=>{
-    mC[x.merchantName]=(mC[x.merchantName]||0)+1;
-    if(!aC[x.asin])aC[x.asin]=0; aC[x.asin]+=x.price;
-    iC[x.issue]=(iC[x.issue]||0)+1;
-  });
-  const topM=Object.entries(mC).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,c])=>`${n}: ${c} returns`).join(', ');
-  const topA=Object.entries(aC).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,v])=>`${n}: ${v.toLocaleString()} EGP`).join(', ');
-  const topI=Object.entries(iC).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,c])=>`${n}: ${c}`).join(', ');
+  const data=filteredData.length?filteredData:allData,total=data.reduce((s,x)=>s+x.price,0),mC={},aC={},iC={};
+  data.forEach(x=>{mC[x.merchantName]=(mC[x.merchantName]||0)+1;aC[x.asin]=(aC[x.asin]||0)+x.price;iC[x.issue]=(iC[x.issue]||0)+1});
+  const top=(o,f)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(f).join(', ');
   const recent=[...data].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(x=>`${x.orderId} (${x.merchantName}, ${x.price} EGP)`).join('; ');
   return `You are a Returns & Refunds data analyst assistant for an Egyptian e-commerce returns dashboard. Answer in the same language the user uses (Arabic or English). Be concise and insightful.
 
 Current Data Summary (${data.length} records):
 - Total Value Recovered: ${total.toLocaleString()} EGP
-- Top Merchants by Returns: ${topM}
-- Top ASINs by Value: ${topA}
-- Top Issues: ${topI}
+- Top Merchants by Returns: ${top(mC,([n,c])=>`${n}: ${c} returns`)}
+- Top ASINs by Value: ${top(aC,([n,v])=>`${n}: ${v.toLocaleString()} EGP`)}
+- Top Issues: ${top(iC,([n,c])=>`${n}: ${c}`)}
 - Most Recent Returns: ${recent}`;
 }
-
 async function sendChat(){
-  const inp=document.getElementById('chatInput');
-  const btn=document.getElementById('chatSendBtn');
-  const msg=(inp.value||'').trim();
-  if(!msg) return;
-  inp.value=''; btn.disabled=true;
-  addBubble('user', msg);
+  if(!apiKey){document.getElementById('chatKeyBar').style.display='flex';return}
+  const inp=document.getElementById('chatInput'),btn=document.getElementById('chatSendBtn'),msg=(inp.value||'').trim();
+  if(!msg)return;
+  inp.value='';btn.disabled=true;addBubble('user',msg);
   chatHistory.push({role:'user',parts:[{text:msg}]});
-
-  const typingDiv=addBubble('ai','...');
-  typingDiv.classList.add('typing');
-
-  try {
-    const systemCtx = getDataContext();
-    const fullHistory = [
-      {role:'user', parts:[{text: systemCtx + '\n\nابدأ المحادثة وكن جاهز للأسئلة.'}]},
-      {role:'model', parts:[{text:'أهلاً! أنا جاهز لتحليل بيانات المرتجعات. اسألني أي حاجة!'}]},
-      ...chatHistory
-    ];
-
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-      {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ contents: fullHistory })
-      }
-    );
-    const json = await res.json();
-    const reply = json?.candidates?.[0]?.content?.parts?.[0]?.text || 'حصل خطأ، حاول تاني.';
-    typingDiv.classList.remove('typing');
-    typingDiv.textContent = reply;
-    chatHistory.push({role:'model', parts:[{text:reply}]});
-  } catch(err){
-    typingDiv.classList.remove('typing');
-    typingDiv.textContent='❌ فشل الاتصال. تأكد من الـ API Key وحاول تاني.';
-  }
-  btn.disabled=false;
-  document.getElementById('chatMsgs').scrollTop=9999;
+  const typing=addBubble('ai','...');typing.classList.add('typing');
+  try{
+    const contents=[{role:'user',parts:[{text:getDataContext()+'\n\nابدأ المحادثة وكن جاهز للأسئلة.'}]},{role:'model',parts:[{text:'أهلاً! أنا جاهز لتحليل بيانات المرتجعات. اسألني أي حاجة!'}]},...chatHistory];
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents})});
+    const json=await res.json();
+    const reply=json?.candidates?.[0]?.content?.parts?.[0]?.text||'حصل خطأ، حاول تاني.';
+    typing.classList.remove('typing');typing.textContent=reply;
+    chatHistory.push({role:'model',parts:[{text:reply}]});
+  }catch(err){typing.classList.remove('typing');typing.textContent='❌ فشل الاتصال. تأكد من الـ API Key وحاول تاني.'}
+  btn.disabled=false;document.getElementById('chatMsgs').scrollTop=9999;
 }
 </script>
-<!-- ── ALERTS PANEL ── -->
-<div id="alertsPanel">
-  <div class="ap-hdr">
-    <div class="ap-title">🔔 Smart Alerts <span id="alertCount" style="background:rgba(244,63,94,.15);color:#f43f5e;border:1px solid rgba(244,63,94,.25);border-radius:5px;padding:1px 7px;font-size:.65rem;font-weight:700">0</span></div>
-    <button class="ap-close" onclick="toggleAlerts()">×</button>
-  </div>
-  <div class="ap-body" id="alertsBody">
-    <div class="alert-empty">Loading alerts…</div>
-  </div>
-</div>
-
-<!-- ── CHAT PANEL ── -->
-<div id="chatPanel">
-  <div class="chat-hdr">
-    <div class="chat-hdr-ico">🤖</div>
-    <div class="chat-hdr-info">
-      <div class="chat-hdr-title">AI Returns Analyst</div>
-      <div class="chat-hdr-sub">Powered by Gemini 2.0 Flash — اسأل بالعربي أو الإنجليزي</div>
-    </div>
-    <button class="chat-close" onclick="toggleChat()">×</button>
-  </div>
-  <div class="chat-key-bar" id="chatKeyBar" style="display:none">
-    <input class="chat-key-input" id="apiKeyInput" type="password" placeholder="أدخل API Key هنا">
-    <button class="chat-key-btn" onclick="saveApiKey()">حفظ</button>
-  </div>
-  <div class="chat-msgs" id="chatMsgs">
-    <div class="chat-bubble ai">مرحباً! 👋 أنا محلل الـ Returns بتاعك — مدعوم بـ Gemini AI.<br><br>اسألني أي حاجة عن بياناتك زي:<br>• "إيه أكتر تاجر مشكلة؟"<br>• "وضّح ليا تريند المرتجعات"<br>• "Which ASIN has the highest value?"</div>
-  </div>
-  <div class="chat-bar">
-    <input class="chat-input" id="chatInput" placeholder="اكتب سؤالك هنا…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
-    <button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button>
-  </div>
-</div>
-
 </body>
 </html>
