@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حكاية ريان</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -52,10 +52,29 @@ header label.birth input,#letter{border-radius:10px;border:1.5px solid #fff5;pad
 .age{display:inline-block;background:var(--moon);border-radius:20px;padding:1px 10px;margin-inline-start:8px;font-size:.8rem;font-weight:700}
 dialog p{text-align:center;color:var(--paper);font-family:'Aref Ruqaa',serif;font-size:1.4rem;margin-top:8px}
 dialog img{max-height:80vh;margin:auto}
-#cover{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--deep);perspective:1600px}
+#cover{position:fixed;inset:0;z-index:9;display:grid;place-items:center;align-content:center;gap:34px;background:radial-gradient(ellipse at 50% 30%,#4a2f7d 0,#1d1745 45%,#0a0c24 100%);perspective:1800px;overflow:hidden;transition:opacity .9s .9s}
 #cover[hidden]{display:none}
-#cover button{width:min(80vw,340px);aspect-ratio:3/4;border-radius:6px 22px 22px 6px;background:#5a3d8a;color:var(--moon);border:3px double var(--moon);border-right:18px solid #3a2560;font:700 2.4rem 'Aref Ruqaa',serif;transform-origin:right;transition:transform 1s}
-#cover.go button{transform:rotateY(105deg)}
+#cover::before,#cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 30px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 90px,var(--moon),transparent),radial-gradient(2px 2px at 200px 20px,#fff,transparent),radial-gradient(1px 1px at 70px 140px,#fff,transparent);background-size:240px 180px;animation:tw 3s ease-in-out infinite alternate}
+#cover::after{background-size:360px 290px;animation-delay:1.5s}
+#cover.zoom{opacity:0}
+.book{position:relative;width:min(78vw,350px);aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform 1.4s ease-in .6s;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 30px 40px #000a) drop-shadow(0 0 40px #ffd88a44)}
+#cover.zoom .book{transform:scale(2.6);animation:none}
+@keyframes float{50%{transform:translateY(-10px) rotateX(2deg)}}
+.pgs{position:absolute;inset:6px 10px 6px 0;border-radius:6px 14px 14px 6px;background:repeating-linear-gradient(90deg,#f6ecd2 0 3px,#e4d4ac 3px 4px);box-shadow:inset 0 0 30px #8a6a2a55}
+.leaf{position:absolute;inset:0;transform-origin:right center;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.6,.05,.3,1)}
+#cover.go .leaf{transform:rotateY(176deg)}
+#cover.go .book{animation:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px 18px 18px 10px}
+#cover button.front{width:100%;margin:0;padding:0;display:block;border:0;color:var(--moon);cursor:pointer;background:radial-gradient(ellipse at 50% 35%,#6b3fa6,#3d2169 55%,#24123f);border-right:16px solid #1b0d33;border-radius:10px 18px 18px 10px;box-shadow:inset 0 0 0 3px #ffd88a,inset 0 0 0 9px #3d2169,inset 0 0 0 11px #ffd88acc,inset 0 0 60px #0008}
+.front svg.orn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.front .inner{position:absolute;inset:11% 12% 12% 14%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.front .inner small{font:400 1.05rem Tajawal,sans-serif;letter-spacing:1px;color:#ffe9b8}
+#ctitle{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(2.6rem,13vw,4.2rem);line-height:1.25;background:linear-gradient(180deg,#fff6d0 0,#ffd05a 45%,#d9922b 60%,#ffe39a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #7a4a10;filter:drop-shadow(0 3px 0 #5a3408) drop-shadow(0 0 14px #ffd88a99);animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 3px 0 #5a3408) drop-shadow(0 0 26px #ffe9a8)}}
+.spark{position:absolute;color:#fff3c4;font-size:1.2rem;animation:tw 1.6s ease-in-out infinite alternate;text-shadow:0 0 8px #ffd88a}
+.back{transform:rotateY(180deg);background:linear-gradient(90deg,#e9dcb8,#f8f0da);box-shadow:inset 0 0 40px #8a6a2a66}
+.hint{position:relative;font-family:'Aref Ruqaa',serif;font-size:1.3rem;color:var(--moon);animation:tw 1.6s ease-in-out infinite alternate;transition:opacity .4s}
+#cover.go .hint{opacity:0}
 .sec{max-width:900px;margin:50px auto;padding:0 20px;text-align:center}
 .sec h2,.year{font-family:'Aref Ruqaa',serif;color:var(--moon);margin-bottom:14px}
 .year{grid-column:1/-1;text-align:center;font-size:2rem}
@@ -67,23 +86,63 @@ dialog img{max-height:80vh;margin:auto}
 .note img{width:80px;height:80px;border-radius:50%;object-fit:cover}
 .card audio{width:100%;margin-top:8px}
 svg text{fill:var(--paper);font-size:13px}
+@media(max-width:640px){
+html{-webkit-text-size-adjust:100%}
+input,textarea{font-size:16px}
+header{padding:34px 14px 18px}
+.moon{width:80px;height:80px;margin-bottom:16px;box-shadow:-18px 10px 0 0 var(--moon);transform:translate(14px,-6px)}
+header p{font-size:1rem;margin-bottom:18px}
+button{min-height:44px;padding:10px 20px}
+form{margin:20px 4px 0;padding:18px}
+#grid{grid-template-columns:1fr;gap:46px 0;padding:14px 20px;margin:16px auto}
+.card{transform:rotate(-1deg)}
+.card:nth-child(even){transform:rotate(1deg)}
+.card:hover,.card:focus-within{transform:none}
+.year{font-size:1.6rem}
+.sec{margin:34px auto;padding:0 16px}
+.sec .row>input:not([type=file]){flex:1 1 130px;min-width:0}
+.sec .row>input[type=file]{flex:1 1 100%}
+.sec .row>button{flex:1 1 100%}
+.note{width:100%}
+.hint{font-size:1.1rem;text-align:center;padding:0 16px}
+#ctitle{font-size:clamp(2.4rem,15vw,3.6rem)}
+footer{font-size:1.1rem;padding:30px 16px}
+}
+@media(hover:none){.card:hover{transform:rotate(-1deg)}.card:nth-child(even):hover{transform:rotate(1deg)}}
 @media print{body{background:#fff;color:#000}body::before,body::after,#cover,button,form,input[type=file],audio,dialog{display:none!important}.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;transform:none!important}#grid{grid-template-columns:1fr 1fr}.sec textarea,#letter,#name,.sec h2,.year,footer{color:#000}.locked{display:none}svg text{fill:#000}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="cover"><button id="openBook">حكاية ريان<br><small>افتح الكتاب</small></button></div>
+<div id="cover">
+  <div class="book">
+    <div class="pgs"></div>
+    <div class="leaf">
+      <button id="openBook" class="face front" aria-label="افتح الكتاب">
+        <svg class="orn" viewBox="0 0 300 410" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#ffd88a" stroke-width="1.6">
+            <path d="M40 60 Q40 30 70 30 M260 60 Q260 30 230 30 M40 350 Q40 380 70 380 M260 350 Q260 380 230 380"/>
+            <path d="M150 22 q-14 -2 -14 12 q14 8 14 -12 q0 20 14 12 q0 -14 -14 -12z"/>
+            <path d="M80 380 q35 -14 70 0 q35 -14 70 0" />
+          </g>
+          <g fill="#ffd88a"><circle cx="40" cy="62" r="3"/><circle cx="260" cy="62" r="3"/><circle cx="40" cy="348" r="3"/><circle cx="260" cy="348" r="3"/></g>
+        </svg>
+        <span class="spark" style="top:10%;right:16%">✦</span><span class="spark" style="top:20%;left:12%;animation-delay:.5s">✧</span><span class="spark" style="bottom:14%;right:14%;animation-delay:.9s">✧</span><span class="spark" style="bottom:22%;left:16%;animation-delay:.3s">✦</span>
+        <span class="inner"><small>ألف ليلة وليلة</small><span id="ctitle">حكاية ريان</span><small>✦ ✦ ✦</small></span>
+      </button>
+      <div class="face back"></div>
+    </div>
+  </div>
+  <p class="hint">اضغط على الكتاب عشان يتفتح</p>
+</div>
 <header>
   <div class="moon"></div>
   <input id="name" aria-label="عنوان الألبوم" value="حكاية ريان">
   <p>كل ضحكة وكل خطوة أولى، محفوظة لك لحد ما تكبر</p>
   <label class="birth">تاريخ ميلاد ريان <input type="date" id="birth"></label>
-  <button class="ghost" id="print" onclick="print()">اطبع أو احفظ PDF</button>
   <button class="ghost" id="play">شاهد الحكاية</button>
   <button class="gold" id="add">أضف ذكرى</button>
   <button class="ghost" id="save">احفظ الألبوم</button>
-  <button class="ghost" id="imp">انقل من نسخة قديمة</button>
-  <input type="file" id="old" accept=".html" hidden>
   <form id="form">
     <label>الصورة<input type="file" id="photo" accept="image/*" required></label>
     <label>عنوان الذكرى<input id="title" placeholder="أول مرة مشيت فيها" required></label>
@@ -171,20 +230,6 @@ $('form').onsubmit=async e=>{
 $('photo').onchange=()=>$('submit').textContent=editing?'احفظ التعديل':'ضيفها للألبوم';
 $('birth').onchange=()=>{dirty=true;render()};
 $('letter').oninput=()=>dirty=true;
-$('imp').onclick=()=>$('old').click();
-$('old').onchange=async()=>{
-  const f=$('old').files[0];if(!f)return;
-  try{
-    const doc=new DOMParser().parseFromString(await f.text(),'text/html');
-    const have=new Set(memories.map(m=>m.img));
-    memories.push(...JSON.parse(doc.getElementById('data').textContent).filter(m=>!have.has(m.img)));
-    const b=doc.getElementById('birth'),l=doc.getElementById('letter');
-    if(b&&!$('birth').value)$('birth').value=b.getAttribute('value')||'';
-    if(l&&!$('letter').value)$('letter').value=l.textContent;
-    importExtra(doc);dirty=true;render();$('imp').textContent='تم النقل';
-  }catch{$('imp').textContent='ده مش ملف ألبوم، اختار تاني'}
-  $('old').value='';
-};
 $('play').onclick=()=>{
   if(!memories.length){$('play').textContent='ضيف صور الأول';return}
   $('play').textContent='شاهد الحكاية';
@@ -222,7 +267,8 @@ const dataURL=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.res
 function remover(box,list,item){const b=el('button','حذف',box);b.className='del';b.onclick=()=>{if(b.dataset.s){list.splice(list.indexOf(item),1);touch()}else{b.dataset.s=1;b.textContent='تأكيد الحذف'}}}
 
 $('cover').hidden=false;
-$('openBook').onclick=()=>{$('cover').classList.add('go');setTimeout(()=>$('cover').hidden=true,900)};
+$('ctitle').textContent=$('name').value;
+$('openBook').onclick=()=>{const c=$('cover');c.classList.add('go');setTimeout(()=>c.classList.add('zoom'),1100);setTimeout(()=>c.hidden=true,3100)};
 
 $('sound').onchange=async()=>{const f=$('sound').files[0];if(f)pending=await dataURL(f)};
 $('rec').onclick=async()=>{
@@ -292,12 +338,6 @@ $('fadd').onclick=async()=>{
   let p='';try{if(f)p=await shrink(f)}catch{}
   extra.family.push({n,t,p});$('fn').value=$('ft').value=$('fp').value='';touch();
 };
-function importExtra(doc){
-  const e=doc.getElementById('extra');if(!e)return;
-  const o=JSON.parse(e.textContent);
-  for(const k of ['growth','family'])o[k].forEach(x=>{if(!extra[k].some(y=>JSON.stringify(y)===JSON.stringify(x)))extra[k].push(x)});
-  extra.sealed={...o.sealed,...extra.sealed};
-}
 $('save').addEventListener('click',()=>$('extra').textContent=JSON.stringify(extra).replace(/</g,'\\u003c'),true);
 render();
 </script>
